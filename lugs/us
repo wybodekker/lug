@@ -1,0 +1,47 @@
+# General:
+code	us
+short	TUG
+full	TeX Users Group
+lang	
+members	1400
+email	office@tug.org
+www	www.tug.org
+list	texhax@tug.org
+subscr	
+addr	
+
+# Periodical:
+publ	TUGboat
+editor	Barbara Beeton
+eemail	TUGboat@tug.org
+
+# Banking:
+bank	
+bacc	
+bcode	
+brout	
+baddr	
+
+# Policy matters:
+ppos	President
+pname	Steve Peter
+paddr	P.O. Box 2311;Portland, OR 97208;USA
+pemail	president@tug.org
+pphone	+15032239994
+pfax	+12062033960
+
+# General matters:
+gpos	Secretary
+gname	Sue DeMeritt
+gaddr	
+gemail	secretary@tug.org
+gphone	
+gfax	
+
+# Finance matters:
+fpos	Treasurer
+fname	Karl Berry
+faddr	
+femail	treasurer@tug.org
+fphone	
+ffax	

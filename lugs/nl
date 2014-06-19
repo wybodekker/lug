@@ -1,0 +1,47 @@
+# General:
+code	nl
+short	NTG
+full	Nederlandstalige TeX Gebruikersgroep
+lang	nl
+members	195
+email	info@ntg.nl
+www	www.ntg.nl
+list	tex-nl@ntg.nl
+subscr	www.ntg.nl/mailman/listinfo/tex-nl
+addr	
+
+# Periodical:
+publ	MAPS
+editor	Taco Hoekwater
+eemail	maps@ntg.nl
+
+# Banking:
+bank	ING
+bacc	1306238
+bcode	INGBNL2A
+brout	NL53INGB0001306238
+baddr	
+
+# Policy matters:
+ppos	President
+pname	Taco Hoekwater
+paddr	Elvenkind BV;Spuiboulevard 269;3311 GP Dordrecht;The Netherlands
+pemail	ntg-president@ntg.nl
+pphone	+31786130174
+pfax	+31786130164
+
+# General matters:
+gpos	Secretary
+gname	Willi Egger
+gaddr	Maasstraat 2;5836 BB Sambeek;The Netherlands
+gemail	ntg-secretary@ntg.nl
+gphone	+31485573896
+gfax	
+
+# Finance matters:
+fpos	Treasurer
+fname	Ferdy Hanssen
+faddr	Helmondstraat 212;6843 SL Arnhem;The Netherlands
+femail	treasurer@ntg.nl
+fphone	+31263890579
+ffax	

@@ -1,0 +1,47 @@
+# General:
+code	ee
+short	
+full	Estonian User Group
+lang	et
+members	
+email	
+www	
+list	
+subscr	
+addr	
+
+# Periodical:
+publ	
+editor	
+eemail	
+
+# Banking:
+bank	
+bacc	
+bcode	
+brout	
+baddr	
+
+# Policy matters:
+ppos	President
+pname	
+paddr	Astrophysical Observatory, Toravere;Enn Saar, Tartu;EE 2444 Estonia
+pemail	saar@aai.ee
+pphone	
+pfax	
+
+# General matters:
+gpos	
+gname	
+gaddr	
+gemail	
+gphone	
+gfax	
+
+# Finance matters:
+fpos	
+fname	
+faddr	
+femail	
+fphone	
+ffax	

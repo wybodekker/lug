@@ -1,0 +1,47 @@
+# General:
+code	it
+short	GuIT
+full	Gruppo Utilizzatori Italiani di TeX
+lang	it
+members	111
+email	guit@sssup.it
+www	www.guit.sssup.it
+list	
+subscr	
+addr	c/o Ufficio Statistica;Sant'Anna School of Advanced Studies;Piazza Martiri della Libertà, 33;56127 Pisa;Italy
+
+# Periodical:
+publ	Ars TeXnica
+editor	Gianluca Pignalberi
+eemail	arstexnica@sssup.it
+
+# Banking:
+bank	Banco Posta
+bacc	74922279
+bcode	
+brout	
+baddr	
+
+# Policy matters:
+ppos	President
+pname	Massimiliano Dominici
+paddr	
+pemail	mlgdominici@interfree.it
+pphone	+39 050 44538
+pfax	
+
+# General matters:
+gpos	Vice-president
+gname	Lapo Filippo Mori
+gaddr	
+gemail	lapo.mori@gmail.com
+gphone	
+gfax	
+
+# Finance matters:
+fpos	
+fname	Maurizio Himmelmann
+faddr	
+femail	guit@sssup.it
+fphone	
+ffax	

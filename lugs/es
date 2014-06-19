@@ -1,0 +1,47 @@
+# General:
+code	es
+short	CervanTeX
+full	Grupo de Usuarios de TeX Hispanohablantes
+lang	es
+members	45
+email	secretario@cervantex.es
+www	www.cervantex.es
+list	es-tex@listserv.rediris.es
+subscr	www.cervantex.es/listas.php
+addr	
+
+# Periodical:
+publ	TeXemplares
+editor	Enrique Meléndez
+eemail	texemplares@cervantex.es
+
+# Banking:
+bank	
+bacc	
+bcode	
+brout	
+baddr	
+
+# Policy matters:
+ppos	Presidente
+pname	Juan L. Varona
+paddr	University of La Rioja;26004 Logroño;Spain
+pemail	presidente@cervantex.es
+pphone	
+pfax	
+
+# General matters:
+gpos	Secretario
+gname	Luis Seidel
+gaddr	
+gemail	secretario@cervantex.es
+gphone	
+gfax	
+
+# Finance matters:
+fpos	Tesorero
+fname	Enrique Meléndez
+faddr	
+femail	tesorero@cervantex.es
+fphone	
+ffax	

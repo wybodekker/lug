@@ -1,0 +1,47 @@
+# General:
+code	gb
+short	UK-TUG
+full	UK TeX Users Group
+lang	en-GB
+members	160
+email	committee@uk.tug.org
+www	uk.tug.org
+list	uktug-announce@tug.org
+subscr	uk.tug.org/membership/
+addr	2 Dowthorpe End;Earls Barton;Northampton;NN6 0NH
+
+# Periodical:
+publ	
+editor	
+eemail	
+
+# Banking:
+bank	
+bacc	
+bcode	
+brout	
+baddr	
+
+# Policy matters:
+ppos	Chairman
+pname	Simon Dales
+paddr	
+pemail	chairman@uk.tug.org
+pphone	
+pfax	
+
+# General matters:
+gpos	Secretary
+gname	Joseph Wright
+gaddr	UK-TUG Secretary;2 Dowthorpe End;Earls Barton;Northampton;NN6 0NH
+gemail	secretary@uk.tug.org
+gphone	
+gfax	
+
+# Finance matters:
+fpos	Treasurer
+fname	John Peters
+faddr	
+femail	treasurer@uk.tug.org
+fphone	
+ffax	

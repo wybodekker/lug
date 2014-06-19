@@ -1,0 +1,47 @@
+# General:
+code	dk
+short	DK-TUG
+full	Danish TeX Users Group
+lang	da
+members	96
+email	board@tug.dk
+www	www.tug.dk
+list	dk-tug@tug.dk
+subscr	dk-tug-subscribe@tug.dk
+addr	
+
+# Periodical:
+publ	
+editor	
+eemail	
+
+# Banking:
+bank	
+bacc	
+bcode	
+brout	
+baddr	
+
+# Policy matters:
+ppos	President
+pname	Lars Madsen
+paddr	Department of Mathematical Sciences;Ny Munkegade 118, Bdg. 1530;DK-8000 Aarhus C;Denmark
+pemail	president@tug.dk
+pphone	+45893170
+pfax	
+
+# General matters:
+gpos	
+gname	
+gaddr	
+gemail	
+gphone	
+gfax	
+
+# Finance matters:
+fpos	Treasurer
+fname	Rasmus Villemoes
+faddr	Department of Mathematical Sciences;Ny Munkegade 118, Bdg. 1530;DK-8000 Aarhus C;Denmark
+femail	treasurer@tug.dk
+fphone	
+ffax	

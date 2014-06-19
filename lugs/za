@@ -1,0 +1,47 @@
+# General:
+code	za
+short	LUGSA
+full	LaTeX User Group - South Africa
+lang	en
+members	
+email	
+www	
+list	latex@mailman.compudoc.co.za
+subscr	mailman.compudoc.co.za/mailman/listinfo/latex
+addr	
+
+# Periodical:
+publ	LaTeX2e presentation
+editor	Stefan Scriba
+eemail	scribas@gmail.com
+
+# Banking:
+bank	
+bacc	
+bcode	
+brout	
+baddr	
+
+# Policy matters:
+ppos	President
+pname	Stefan Scriba
+paddr	257 Loveday St;Muckleneuk;Pretoria 0002;South Africa
+pemail	scribas@gmail.com
+pphone	+27727061494
+pfax	
+
+# General matters:
+gpos	
+gname	
+gaddr	
+gemail	
+gphone	
+gfax	
+
+# Finance matters:
+fpos	
+fname	
+faddr	
+femail	
+fphone	
+ffax	

@@ -1,0 +1,47 @@
+# General:
+code	in
+short	TUGIndia
+full	Indian TeX Users Group
+lang	
+members	700
+email	tugindia@tug.org.in
+www	www.tug.org.in
+list	tugindia@tug.org
+subscr	www.tug.org/mailman/listinfo/tugindia
+addr	Floor III, SJP Buildings;Cotton Hills;Trivandrum 695014;India
+
+# Periodical:
+publ	TUGIndia
+editor	
+eemail	
+
+# Banking:
+bank	HDFC Bank Limited
+bacc	
+bcode	
+brout	
+baddr	Keston Towers;Vazhuthacaud;Trivandrum  695014;India
+
+# Policy matters:
+ppos	President
+pname	K.S.S. Nambooripad
+paddr	Floor III, SJP Buildings;Cotton Hills;Trivandrum 695014;India
+pemail	kssn@tug.org.in
+pphone	+914712337501
+pfax	+914712333186
+
+# General matters:
+gpos	Secretary
+gname	Satish Babu
+gaddr	Floor III, SJP Buildings;Cotton Hills;Trivandrum 695014;India
+gemail	
+gphone	+914712337501
+gfax	+914712333186
+
+# Finance matters:
+fpos	Treasurer
+fname	K. Anil Kumar
+faddr	Floor III, SJP Buildings;Cotton Hills;Trivandrum 695014;India
+femail	
+fphone	+914712337501
+ffax	+914712333186

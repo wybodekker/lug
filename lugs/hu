@@ -1,0 +1,47 @@
+# General:
+code	hu
+short	MaTeX
+full	Magyar TeX Egyesület
+lang	hu
+members	15
+email	matex@math.klte.hu
+www	www.matexhu.org
+list	tex-l@tigris.klte.hu
+subscr	www.math.klte.hu/~matex/LevLista.html
+addr	Inst of Mathematics and Informatics;University of Debrecen;H-4010 Debrecen;P.O. Box 12;Hungary
+
+# Periodical:
+publ	
+editor	
+eemail	
+
+# Banking:
+bank	
+bacc	
+bcode	
+brout	
+baddr	
+
+# Policy matters:
+ppos	President
+pname	Ferenc Wettl
+paddr	Department of Algebra;Institute of Mathematics;Budapest University of Technology and Economics;Budapest, Műegyetem rakpart 1--3, H. ép. V. 5.;Hungary
+pemail	wettl@math.bme.hu
+pphone	
+pfax	
+
+# General matters:
+gpos	Secretary
+gname	Gyöngyi Bujdosó
+gaddr	Faculty of Computer Science;University of Debrecen;H-4010 Debrecen;P.O. Box 12;Hungary
+gemail	bujdoso@inf.unideb.hu
+gphone	+36304280403
+gfax	+3652416857
+
+# Finance matters:
+fpos	Board member
+fname	Tamás Mihálydeák
+faddr	Faculty of Computer Science;University of Debrecen;H-4010 Debrecen;P.O. Box 12;Hungary
+femail	mihalydeak@inf.unideb.hu
+fphone	
+ffax	
