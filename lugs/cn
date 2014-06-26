@@ -1,19 +1,19 @@
 # General:
 code	cn
-short	CTUG
-full	Chinese TeX Users Group
+short	CTeX
+full	Chinese TeX Society
 lang	zh
-members	
-email	info@mail.rons.net.cn
-www	www.rons.net.cn
+members	20000
+email	info@ctex.org
+www	www.ctex.org
 list	
 subscr	
-addr	
+addr	No. 55, Zhongguancun East Road;Haidian;Beijing 100080;China
 
 # Periodical:
-publ	CTUG Communications, Free Software Magazine
-editor	Hong Feng
-eemail	fred@mail.rons.net.cn
+publ	
+editor	
+eemail	
 
 # Banking:
 bank	
@@ -24,24 +24,24 @@ baddr
 
 # Policy matters:
 ppos	President
-pname	Hong Feng
-paddr	RON's Datacom Co., Ltd.;Suite 3-3, WuZhong Street 200;DongXiHu District;Wuhan, Hubei Province;430040 China P.R.
-pemail	info@mail.rons.net.cn
-pphone	+862783222108
-pfax	+862783222108
+pname	Lingyun Wu
+paddr	No. 55, Zhongguancun East Road;Haidian;Beijing 100080;China
+pemail	lywu@amt.ac.cn
+pphone	+861062651362
+pfax	
 
 # General matters:
-gpos	
-gname	
-gaddr	
-gemail	
-gphone	
+gpos	Vice President
+gname	Helin Gai
+gaddr	Few HH025, Duke University;Box 96332;Durham, NC 27708;USA
+gemail	hg9@duke.edu
+gphone	+19199436302
 gfax	
 
 # Finance matters:
-fpos	
-fname	
-faddr	
-femail	
-fphone	
+fpos	Vice President
+fname	Zhichu Chen
+faddr	Shanghai Institute of Applied Physics;Chinese Academy;No. 2019, Jialuo Road;Jiading;Shanghai, 200000;China
+femail	zhichu.chen@gmail.com
+fphone	+862159553405
 ffax	

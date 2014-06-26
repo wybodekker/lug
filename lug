@@ -1,6 +1,6 @@
 #!/bin/bash
 
-version=2.00
+version=2.01
 myname=$(basename $0)
 
 <<'DOC'
@@ -798,6 +798,7 @@ makelugs.html() {
 	      td.label {font-size: 80%; text-align: right}
 	      td.addr {font-size: 80%; text-align: right; vertical-align: top}
 	      .nounderline A {text-decoration:none; font-weight:bold}
+	      th.kop {background-color:#aaa; vertical-align:middle; text-align:left; font-size:150%; line-height:200%; }
 	    -->
 	  </style>
 	</head>
@@ -844,7 +845,7 @@ makelugs.html() {
          [[ -n $www ]] && www="<a href=\"http://$www\">$www</a>"
          cat <<-EOF
 		<tr><td colspan="2"><br>$linkline</td></tr>
-		<tr><th align="left" colspan="2"><h2><a name="$lug">$lug - ${fullname[$lug]}</a></h2></th></tr>
+		<tr bgcolor="#aaa" valign="middle"><th class="kop" colspan="2">&nbsp;<img src="./images/$lug.png"/>&nbsp;<a name="$lug">$lug - ${fullname[$lug]}</a></th></tr>
 		<tr><td class="label">short name:     </td><td>${keys[short]}</td></tr>
 		<tr><td class="label">full name:      </td><td>${keys[full]}</td></tr>
 		<tr><td class="label">language:       </td><td>${keys[lang]}</td></tr>
@@ -855,33 +856,33 @@ makelugs.html() {
 		<tr><td class="label">subscribe at:   </td><td>${keys[subscr]}</td></tr>
 		<tr valign="top"><td class="addr" >address:</td><td>${keys[addr]}</td></tr>
 		
-		<tr><th align="left" colspan="2"><h3>Periodical</h3></th></tr>
+		<tr valign="middle"><th align="left" colspan="2"><h3>Periodical</h3></th></tr>
 		<tr><td class="label">title:          </td><td>${keys[publ]}</td></tr>
 		<tr><td class="label">editor:         </td><td>${keys[editor]}</td></tr>
 		<tr><td class="label">editor email:   </td><td>${keys[eemail]}</td></tr>
 		
-		<tr><th align="left" colspan="2"><h3>Banking</h3></th></tr>
+		<tr valign="middle"><th align="left" colspan="2"><h3>Banking</h3></th></tr>
 		<tr><td class="label">name:           </td><td>${keys[bank]}</td></tr>
 		<tr><td class="label">account:        </td><td>${keys[bacc]}</td></tr>
 		<tr><td class="label">(swift) code:   </td><td>${keys[bcode]}</td></tr>
 		<tr><td class="label">routing no.:    </td><td>${keys[brout]}</td></tr>
 		<tr valign="top"><td class="addr" >address:</td><td>${keys[baddr]}</td></tr>
 		
-		<tr><th align="left" colspan="2"><h3>${keys[ppos]:-President}</h3></th></tr>
+		<tr valign="middle"><th align="left" colspan="2"><h3>${keys[ppos]:-President}</h3></th></tr>
 		<tr><td class="label">name:           </td><td>${keys[pname]}</td></tr>
 		<tr valign="top"><td class="addr" >address:</td><td>${keys[paddr]}</td></tr>
 		<tr><td class="label">email:          </td><td>${keys[pemail]}</td></tr>
 		<tr><td class="label">phone:          </td><td>${keys[pphone]}</td></tr>
 		<tr><td class="label">fax:            </td><td>${keys[pfax]}</td></tr>
 		
-		<tr><th align="left" colspan="2"><h3>${keys[gpos]:-Secretary}</h3></th></tr>
+		<tr valign="middle"><th align="left" colspan="2"><h3>${keys[gpos]:-Secretary}</h3></th></tr>
 		<tr><td class="label">name:           </td><td>${keys[gname]}</td></tr>
 		<tr valign="top"><td class="addr" >address:</td><td>${keys[gaddr]}</td></tr>
 		<tr><td class="label">email:          </td><td>${keys[gemail]}</td></tr>
 		<tr><td class="label">phone:          </td><td>${keys[gphone]}</td></tr>
 		<tr><td class="label">fax:            </td><td>${keys[gfax]}</td></tr>
 		
-		<tr><th align="left" colspan="2"><h3>${keys[fpos]:-Treasurer}</h3></th></tr>
+		<tr valign="middle"><th align="left" colspan="2"><h3>${keys[fpos]:-Treasurer}</h3></th></tr>
 		<tr><td class="label">name:           </td><td>${keys[fname]}</td></tr>
 		<tr valign="top"><td class="addr" >address:</td><td>${keys[faddr]}</td></tr>
 		<tr><td class="label">email:          </td><td>${keys[femail]}</td></tr>
@@ -1097,8 +1098,7 @@ declare -A fullname=(
    [ck]='Cook Islands'             [ni]='Nicaragua'
    [cl]='Chile'                    [nl]='Netherlands'
    [cm]='Cameroon'                 [no]='Norway'
-   [cn]='China P.R.'               [np]='Nepal'
-   [cnc]='China PR (CTex)'         [nr]='Nauru'
+   [cn]='China'                    [nr]='Nauru'
    [co]='Colombia'                 [nu]='Niue'
    [cr]='Costa Rica'               [nz]='New Zealand'
    [cu]='Cuba'                     [om]='Oman'
@@ -1125,7 +1125,6 @@ declare -A fullname=(
    [fm]='Micronesia'               [sd]='Sudan'
    [fo]='Faroe Islands'            [se]='Sweden'
    [fr]='France'                   [sg]='Singapore'
-   [fra]='France (Astex)'          [sh]='St Helena'
    [ga]='Gabon'                    [si]='Slovenia'
    [gb]='United Kingdom'           [sk]='Slovak Republic'
    [gd]='Grenada'                  [sl]='Sierra Leone'
