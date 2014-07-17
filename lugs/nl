@@ -24,11 +24,11 @@ baddr
 
 # Policy matters:
 ppos	President
-pname	Taco Hoekwater
-paddr	Elvenkind BV;Spuiboulevard 269;3311 GP Dordrecht;The Netherlands
+pname	Hans Hagen
+paddr	Pragma;Ridderstraat 27;8061 GH Hasselt;The Netherlands
 pemail	ntg-president@ntg.nl
-pphone	+31786130174
-pfax	+31786130164
+pphone	+31384775369
+pfax	
 
 # General matters:
 gpos	Secretary

@@ -161,7 +161,7 @@ DOC
 #-------------------------------------------------------------------------------
 Clean() {
    clean
-   rm -f *.html labels.* lugs.* \
+   rm -f *.html labels.* lugs.{html,pdf,tex} \
 	links.inc pagehead.inc pagetail1.inc pagetail2.inc utf82html
 }
 
@@ -1203,8 +1203,13 @@ DOC
 adminemail=wybo@dekkerdocumenten.nl
 
 # =============== Program starts here =============
+source=$(readlink $0 || echo ./lug)
+cd ${source%/lug}
 test -d lugs -a -e lug || 
-  die "lug must be run in (a copy of) its source directory!"
+  die "The lug script is part of a directory containing all LUG data;\n" \
+      "    You must run (an exact copy of) it in that directory,\n" \
+      "    or you must make a link to the lug script in your PATH"
+diff ./lug $0 >/dev/null || die "You are running a copy of the lug script that differs from its source"
 
 if ! options=$(getopt \
    -n $myname \
