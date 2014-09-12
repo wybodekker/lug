@@ -4,11 +4,13 @@ version=2.01
 myname=$(basename $0)
 
 <<'DOC'
-= lug - create and edit Local User Group web pages
+= lug - create and edit TeX Local User Group web pages
 
 = Synopsis
 lug [options] [lug-code]	
 
+lug can be used to maintain the TeX Local User Group web pages, currently
+located at www.ntg.nl/lug.
 Without options, reads key=value pairs, possibly embedded in the body of a
 mail as sent by a web form like U{www.ntg.nl/lug/nl.html}{here}.
 You can feed the complete email (after saving it) to lug, or you can paste
