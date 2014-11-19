@@ -527,7 +527,7 @@ makexx.html() {
 	  no whitespace, hyphens or other punctuation.</li>
 	</ul>
 	<form id="lugform" name="reaction" method="post" action="http://www.ntg.nl/cgi-bin/lugs.pl">
-	  <input size="28" type="hidden" value="${keys[code]}" name="code">
+	  <input size="23" type="hidden" value="${keys[code]}" name="code">
 	  Links to other User Group correction forms:<p>
 	  <!--#include virtual="links.inc" --><p>
 	  <table id="luginfo" border="0" cellspacing="3" summary="form">
@@ -537,64 +537,64 @@ makexx.html() {
 	    <tr>
 	      <td align="right">full name</td>
 	      <td>
-	      <textarea cols="26" rows="2" name="full">
+	      <textarea cols="21" rows="2" name="full">
 	${keys[full]}
 	</textarea></td>
 	      <td align="right">periodical</td>
 	      <td>
-	      <textarea cols="26" rows="2" name="publ">
+	      <textarea cols="21" rows="2" name="publ">
 	${keys[publ]}
 	</textarea></td>
 	    </tr>
 	    <tr>
 	      <td align="right">short name</td>
-	      <td><input size="28" value="${keys[short]}" name="short"></td>
+	      <td><input size="23" value="${keys[short]}" name="short"></td>
 	      <td align="right">editor</td>
-	      <td><input size="28" value="${keys[editor]}" name="editor"></td>
+	      <td><input size="23" value="${keys[editor]}" name="editor"></td>
 	    </tr>
 	    <tr>
 	      <td align="right"><a href="http://www.lingoes.net/en/translator/langcode.htm">language(s)</a></td>
-	      <td><input size="28" value="${keys[lang]}" name="lang"></td>
+	      <td><input size="23" value="${keys[lang]}" name="lang"></td>
 	      <td align="right">editor email</td>
-	      <td><input size="28" value="${keys[eemail]}" name="eemail"></td>
+	      <td><input size="23" value="${keys[eemail]}" name="eemail"></td>
 	    </tr>
 	    <tr>
 	      <td align="right">members</td>
-	      <td><input size="28" value="${keys[members]}" name="members"></td>
+	      <td><input size="23" value="${keys[members]}" name="members"></td>
 	    </tr>
 	    <tr>
 	      <td align="right">email</td>
-	      <td><input size="28" value="${keys[email]}" name="email"></td>
+	      <td><input size="23" value="${keys[email]}" name="email"></td>
 	      <td align="right">bank</td>
-	      <td><input size="28" value="${keys[bank]}" name="bank"></td>
+	      <td><input size="23" value="${keys[bank]}" name="bank"></td>
 	    </tr>
 	    <tr>
 	      <td align="right">web site</td>
-	      <td><input size="28" value="${keys[www]}" name="www"></td>
+	      <td><input size="23" value="${keys[www]}" name="www"></td>
 	      <td align="right">bank account</td>
-	      <td><input size="28" value="${keys[bacc]}" name="bacc"></td>
+	      <td><input size="23" value="${keys[bacc]}" name="bacc"></td>
 	    </tr>
 	    <tr>
 	      <td align="right">mailing list</td>
-	      <td><input size="28" value="${keys[list]}" name="list"></td>
+	      <td><input size="23" value="${keys[list]}" name="list"></td>
 	      <td align="right">swift code</td>
-	      <td><input size="28" value="${keys[bcode]}" name="bcode"></td>
+	      <td><input size="23" value="${keys[bcode]}" name="bcode"></td>
 	    </tr>
 	    <tr>
 	      <td align="right">subscribe at</td>
-	      <td><input size="28" value="${keys[subscr]}" name="subscr"></td>
+	      <td><input size="23" value="${keys[subscr]}" name="subscr"></td>
 	      <td align="right">routing no/BIC</td>
-	      <td><input size="28" value="${keys[brout]}" name="brout"></td>
+	      <td><input size="23" value="${keys[brout]}" name="brout"></td>
 	    </tr>
 	    <tr>
 	      <td align="right">address</td>
 	      <td>
-	      <textarea cols="26" rows="6" name="addr">
+	      <textarea cols="21" rows="6" name="addr">
 	$(echo -e ${keys[addr]})
 	</textarea></td>
 	      <td align="right">bank address</td>
 	      <td>
-	      <textarea cols="26" rows="6" name="baddr">
+	      <textarea cols="21" rows="6" name="baddr">
 	$(echo -e ${keys[baddr]})
 	</textarea></td>
 	    </tr>
@@ -609,48 +609,48 @@ makexx.html() {
 	    </tr>
 	    <tr>
 	      <td align="right">position</td>
-	      <td><input size="28" value="${keys[ppos]}" name="ppos"></td>
-	      <td><input size="28" value="${keys[gpos]}" name="gpos"></td>
-	      <td><input size="28" value="${keys[fpos]}" name="fpos"></td>
+	      <td><input size="23" value="${keys[ppos]}" name="ppos"></td>
+	      <td><input size="23" value="${keys[gpos]}" name="gpos"></td>
+	      <td><input size="23" value="${keys[fpos]}" name="fpos"></td>
 	    </tr>
 	    <tr>
 	      <td align="right">name</td>
-	      <td><input size="28" value="${keys[pname]}" name="pname"></td>
-	      <td><input size="28" value="${keys[gname]}" name="gname"></td>
-	      <td><input size="28" value="${keys[fname]}" name="fname"></td>
+	      <td><input size="23" value="${keys[pname]}" name="pname"></td>
+	      <td><input size="23" value="${keys[gname]}" name="gname"></td>
+	      <td><input size="23" value="${keys[fname]}" name="fname"></td>
 	    </tr>
 	    <tr>
 	      <td align="right">address</td>
 	      <td>
-	      <textarea cols="26" rows="6" name="paddr">
+	      <textarea cols="21" rows="6" name="paddr">
 	$(echo -e ${keys[paddr]})
 	</textarea></td>
 	      <td>
-	      <textarea cols="26" rows="6" name="gaddr">
+	      <textarea cols="21" rows="6" name="gaddr">
 	$(echo -e ${keys[gaddr]})
 	</textarea></td>
 	      <td>
-	      <textarea cols="26" rows="6" name="faddr">
+	      <textarea cols="21" rows="6" name="faddr">
 	$(echo -e ${keys[faddr]})
 	</textarea></td>
 	    </tr>
 	    <tr>
 	      <td align="right">email</td>
-	      <td><input size="28" value="${keys[pemail]}" name="pemail"></td>
-	      <td><input size="28" value="${keys[gemail]}" name="gemail"></td>
-	      <td><input size="28" value="${keys[femail]}" name="femail"></td>
+	      <td><input size="23" value="${keys[pemail]}" name="pemail"></td>
+	      <td><input size="23" value="${keys[gemail]}" name="gemail"></td>
+	      <td><input size="23" value="${keys[femail]}" name="femail"></td>
 	    </tr>
 	    <tr>
 	      <td align="right">phone</td>
-	      <td><input size="28" value="${keys[pphone]}" name="pphone"></td>
-	      <td><input size="28" value="${keys[gphone]}" name="gphone"></td>
-	      <td><input size="28" value="${keys[fphone]}" name="fphone"></td>
+	      <td><input size="23" value="${keys[pphone]}" name="pphone"></td>
+	      <td><input size="23" value="${keys[gphone]}" name="gphone"></td>
+	      <td><input size="23" value="${keys[fphone]}" name="fphone"></td>
 	    </tr>
 	    <tr>
 	      <td align="right">fax</td>
-	      <td><input size="28" value="${keys[pfax]}" name="pfax"></td>
-	      <td><input size="28" value="${keys[gfax]}" name="gfax"></td>
-	      <td><input size="28" value="${keys[ffax]}" name="ffax"></td>
+	      <td><input size="23" value="${keys[pfax]}" name="pfax"></td>
+	      <td><input size="23" value="${keys[gfax]}" name="gfax"></td>
+	      <td><input size="23" value="${keys[ffax]}" name="ffax"></td>
 	    </tr>
 	    <tr>
 	      <td></td>
@@ -662,13 +662,13 @@ makexx.html() {
 	    <tr>
 	      <td></td>
 	      <td align="right">password</td>
-	      <td><input size="28" name="password"></td>
-	      <td><font size="1">obtain from wybodekker at xs4all.nl</font></td>
+	      <td><input size="23" name="password"></td>
+	      <td><font size="1">obtain from wybo@xs4all.nl</font></td>
 	    </tr>
 	    <tr>
 	      <td></td>
 	      <td align="right">your email address</td>
-	      <td><input size="28" name="submitemail"></td>
+	      <td><input size="23" name="submitemail"></td>
 	      <td><font size="1">needed in case we have questions</font></td>
 	    </tr>
 	    <tr>
