@@ -105,6 +105,11 @@ Regenerate everything:
 Author	Wybo Dekker
 Email	U{wybo@dekkerdocumenten.nl}{wybo@dekkerdocumenten.nl}
 License	Released under the U{www.gnu.org/copyleft/gpl.html}{GNU General Public License}
+
+= Author and copyright
+Author	Wybo Dekker
+Email	U{wybo@dekkerdocumenten.nl}{wybo@dekkerdocumenten.nl}
+License	Released under the U{www.gnu.org/copyleft/gpl.html}{GNU General Public License}
 DOC
 
     die() { echo -e "$myname: $Err$@$Nor" 1>&2; exit 1; }
