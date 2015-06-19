@@ -1212,11 +1212,6 @@ adminemail=wybo@dekkerdocumenten.nl
 # =============== Program starts here =============
 source=$(readlink $0 || echo ./lug)
 cd ${source%/lug}
-test -d lugs -a -e lug || 
-  die "The lug script is part of a directory containing all LUG data;\n" \
-      "    You must run (an exact copy of) it in that directory,\n" \
-      "    or you must make a link to the lug script in your PATH"
-diff ./lug $0 >/dev/null || die "You are running a copy of the lug script that differs from its source"
 
 if ! options=$(getopt \
    -n $myname \
@@ -1251,6 +1246,12 @@ while [ $# -gt 0 ]; do
    (*)			  break;;
    esac
 done
+
+test -d lugs -a -e lug || 
+  die "The lug script is part of a directory containing all LUG data;\n" \
+      "    You must run (an exact copy of) it in that directory,\n" \
+      "    or you must make a link to the lug script in your PATH"
+diff ./lug $0 >/dev/null || die "You are running a copy of the lug script that differs from its source"
 
 if [ -n "$1" ]; then 
    for i in "$@"; do
