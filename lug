@@ -1,6 +1,6 @@
 #!/bin/bash
 
-version=2.01
+version=2.02
 myname=$(basename $0)
 
 <<'DOC'
@@ -105,11 +105,6 @@ Regenerate everything:
 Author	Wybo Dekker
 Email	U{wybo@dekkerdocumenten.nl}{wybo@dekkerdocumenten.nl}
 License	Released under the U{www.gnu.org/copyleft/gpl.html}{GNU General Public License}
-
-= Author and copyright
-Author	Wybo Dekker
-Email	U{wybo@dekkerdocumenten.nl}{wybo@dekkerdocumenten.nl}
-License	Released under the U{www.gnu.org/copyleft/gpl.html}{GNU General Public License}
 DOC
 
     die() { echo -e "$myname: $Err$@$Nor" 1>&2; exit 1; }
@@ -118,7 +113,7 @@ DOC
    help() { sed -n '/^= Synopsis/,/^= /p' $0|sed '1s/.*/Usage:/;/^= /d'; exit; }
 helpall() { sed -n '/^<<.DOC.$/,/^DOC$/p' $0|sed -n '1d;$d;p'|less; exit; }
 version() { echo $version; exit; }
-install() { which instscript>&/dev/null && instscript --zip --pdf --markdown $myname; exit; }
+install() { which instscript>&/dev/null && instscript -zp $myname; exit; }
 
 Nor='\e[0m'    # reset color	]
 Err='\e[31;1m' # light red	]
@@ -933,11 +928,12 @@ makelugs.pdf() {
 	\usepackage{textcomp}
 	\usepackage{fontspec}
 	\usepackage{url}
+	\usepackage[usestackEOL]{stackengine}
 	\setcounter{secnumdepth}{0}
 	\renewcommand{\-}{\discretionary{}{}{}}
 	\newenvironment{mylist}{%
 	  \begin{list}{}{%
-	    \itemsep0ex\parsep0pt\leftmargin25mm\labelwidth25mm
+	    \itemsep.5ex\parsep0pt\leftmargin25mm\labelwidth25mm
 	    \renewcommand{\makelabel}[1]{\hfill\emph{##1:}}
 	  }}{\end{list}
 	}
@@ -959,7 +955,7 @@ makelugs.pdf() {
 	\item[web site]       ${keys[www]:+$(echo "\\url{${keys[www]}}")}
 	\item[discussion list]${keys[list]}
 	\item[subscribe at]   ${keys[subscr]}
-	\item[address] ${keys[addr]:+$(echo "\\begin{minipage}[t]{\\hsize}${keys[addr]//;/\\\\}\\strut\\end{minipage}")}
+	\item[address] ${keys[addr]:+$(echo "\\Longunderstack[l]{${keys[addr]//;/\\\\}\\strut}")}
 
 	\subhead{Periodical}
 	\item[title]          ${keys[publ]}
@@ -971,25 +967,25 @@ makelugs.pdf() {
 	\item[account]        ${keys[bacc]}
 	\item[(swift) code]   ${keys[bcode]}
 	\item[routing no.]    ${keys[brout]}
-	\item[address] ${keys[baddr]:+$(echo "\\begin{minipage}[t]{\\hsize}${keys[baddr]//;/\\\\}\\strut\\end{minipage}")}
+	\item[address] ${keys[baddr]:+$(echo "\\Longunderstack[l]{${keys[baddr]//;/\\\\}\\strut}")}
 
 	\subhead{${keys[ppos]:-President}}
 	\item[name]           ${keys[pname]}
-	\item[address] ${keys[paddr]:+$(echo "\\begin{minipage}[t]{\\hsize}${keys[paddr]//;/\\\\}\\strut\\end{minipage}")}
+	\item[address] ${keys[paddr]:+$(echo "\\Longunderstack[l]{${keys[paddr]//;/\\\\}\\strut}")}
 	\item[email]          ${keys[pemail]:+$(echo "\\url{${keys[pemail]}}")}
 	\item[phone]          ${keys[pphone]}
 	\item[fax]            ${keys[pfax]}
 
 	\subhead{${keys[gpos]:-Secretary}}
 	\item[name]           ${keys[gname]}
-	\item[address] ${keys[gaddr]:+$(echo "\\begin{minipage}[t]{\\hsize}${keys[gaddr]//;/\\\\}\\strut\\end{minipage}")}
+	\item[address] ${keys[gaddr]:+$(echo "\\Longunderstack[l]{${keys[gaddr]//;/\\\\}\\strut}")}
 	\item[email]          ${keys[gemail]:+$(echo "\\url{${keys[gemail]}}")}
 	\item[phone]          ${keys[gphone]}
 	\item[fax]            ${keys[gfax]}
 
 	\subhead{${keys[fpos]:-Treasurer}}
 	\item[name]           ${keys[fname]}
-	\item[address] ${keys[faddr]:+$(echo "\\begin{minipage}[t]{\\hsize}${keys[faddr]//;/\\\\}\\strut\\end{minipage}")}
+	\item[address] ${keys[faddr]:+$(echo "\\Longunderstack[l]{${keys[faddr]//;/\\\\}\\strut}")}
 	\item[email]          ${keys[femail]:+$(echo "\\url{${keys[femail]}}")}
 	\item[phone]          ${keys[fphone]}
 	\item[fax]            ${keys[ffax]}
@@ -1212,6 +1208,11 @@ adminemail=wybo@dekkerdocumenten.nl
 # =============== Program starts here =============
 source=$(readlink $0 || echo ./lug)
 cd ${source%/lug}
+test -d lugs -a -e lug || 
+  die "The lug script is part of a directory containing all LUG data;\n" \
+      "    You must run (an exact copy of) it in that directory,\n" \
+      "    or you must make a link to the lug script in your PATH"
+diff ./lug $0 >/dev/null || die "You are running a copy of the lug script that differs from its source"
 
 if ! options=$(getopt \
    -n $myname \
@@ -1246,12 +1247,6 @@ while [ $# -gt 0 ]; do
    (*)			  break;;
    esac
 done
-
-test -d lugs -a -e lug || 
-  die "The lug script is part of a directory containing all LUG data;\n" \
-      "    You must run (an exact copy of) it in that directory,\n" \
-      "    or you must make a link to the lug script in your PATH"
-diff ./lug $0 >/dev/null || die "You are running a copy of the lug script that differs from its source"
 
 if [ -n "$1" ]; then 
    for i in "$@"; do

@@ -3,7 +3,7 @@ code	gb
 short	UK-TUG
 full	UK TeX Users Group
 lang	en-GB
-members	160
+members	100
 email	committee@uk.tug.org
 www	uk.tug.org
 list	uktug-announce@tug.org
@@ -24,7 +24,7 @@ baddr
 
 # Policy matters:
 ppos	Chairman
-pname	Simon Dales
+pname	Kaveh Barzagan
 paddr	
 pemail	chairman@uk.tug.org
 pphone	
