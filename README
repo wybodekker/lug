@@ -1,12 +1,10 @@
-|
--------:|:--------------------------------------
- script:| lug - create and edit TeX Local User Group web pages
-   type:| bash
- author:| Wybo Dekker
-  email:| wybo@dekkerdocumenten.nl
-version:| 2.01
-license:| Released under the GNU General Public License
-
+ script: lug - create and edit TeX Local User Group web pages
+   type: bash
+ author: Wybo Dekker
+  email: wybo@dekkerdocumenten.nl
+version: 2.02
+license: Released under the GNU General Public License
+--------------------------------------------------------------------------------
 lug can be used to to (re-)create the web pages of the LUG database.
 This script must be executed in its own directory. After the script has
 been executed, this directory will contain the web site for the Electronic

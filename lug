@@ -636,17 +636,36 @@ makelugs.html() {
 	      body {
 	        margin-top: 8pt;
 	        margin-left: 8pt;
-	        color: black; background: white;
-	        font-family: sans-serif;
+	        color: #777;
+	        background: white;
+	        font-family: Cambria, sans-serif;
+	        font-size:110%;
 	      }
 	      H1, H2, H3, H4 { color: navy; }
 	      a:link      { color: navy; }
 	      a:visited   { color: green; }
 	      a:active    { color: red; }
-	      td.label {font-size: 80%; text-align: right}
-	      td.addr {font-size: 80%; text-align: right; vertical-align: top}
+	      td.label {
+	        text-align: right;
+	      }
+	      td.addr {
+	        text-align: right;
+	        vertical-align:top;
+	      }
 	      .nounderline A {text-decoration:none; font-weight:bold}
-	      th.kop {background-color:#aaa; vertical-align:middle; text-align:left; font-size:150%; line-height:200%; }
+	      th.kop {
+	        background-color:#aaa;
+	        color:black;
+	        vertical-align:middle;
+	        text-align:left;
+	        font-size:150%;
+	        line-height:200%;
+	      }
+	      th.sub {
+	        color:navy;
+	        text-align:left;
+	        font-size:120%;
+	      }
 	    -->
 	  </style>
 	</head>
@@ -693,7 +712,8 @@ makelugs.html() {
          [[ -n $www ]] && www="<a href=\"http://$www\">$www</a>"
          cat <<-EOF
 		<tr><td colspan="2"><br>$linkline</td></tr>
-		<tr bgcolor="#aaa" valign="middle"><th class="kop" colspan="2">&nbsp;<img src="./images/$lug.png"/>&nbsp;<a name="$lug">$lug - ${fullname[$lug]}</a></th></tr>
+
+		<tr><th class="kop" colspan="2">&nbsp;<img src="./images/$lug.png"/>&nbsp;<a name="$lug">$lug - ${fullname[$lug]}</a></th></tr>
 		<tr><td class="label">short name:     </td><td>${keys[short]}</td></tr>
 		<tr><td class="label">full name:      </td><td>${keys[full]}</td></tr>
 		<tr><td class="label">language:       </td><td>${keys[lang]}</td></tr>
@@ -702,37 +722,37 @@ makelugs.html() {
 		<tr><td class="label">web site:       </td><td>$www</td></tr>
 		<tr><td class="label">discussion list:</td><td>${keys[list]}</td></tr>
 		<tr><td class="label">subscribe at:   </td><td>${keys[subscr]}</td></tr>
-		<tr valign="top"><td class="addr" >address:</td><td>${keys[addr]}</td></tr>
+		<tr><td class="addr" >address:</td><td>${keys[addr]}</td></tr>
 		
-		<tr valign="middle"><th align="left" colspan="2"><h3>Periodical</h3></th></tr>
+		<tr><th class="sub" colspan="2">Periodical</th></tr>
 		<tr><td class="label">title:          </td><td>${keys[publ]}</td></tr>
 		<tr><td class="label">editor:         </td><td>${keys[editor]}</td></tr>
 		<tr><td class="label">editor email:   </td><td>${keys[eemail]}</td></tr>
 		
-		<tr valign="middle"><th align="left" colspan="2"><h3>Banking</h3></th></tr>
+		<tr><th class="sub" colspan="2">Banking</th></tr>
 		<tr><td class="label">name:           </td><td>${keys[bank]}</td></tr>
 		<tr><td class="label">account:        </td><td>${keys[bacc]}</td></tr>
 		<tr><td class="label">(swift) code:   </td><td>${keys[bcode]}</td></tr>
 		<tr><td class="label">routing no.:    </td><td>${keys[brout]}</td></tr>
-		<tr valign="top"><td class="addr" >address:</td><td>${keys[baddr]}</td></tr>
+		<tr><td class="addr" >address:</td><td>${keys[baddr]}</td></tr>
 		
-		<tr valign="middle"><th align="left" colspan="2"><h3>${keys[ppos]:-President}</h3></th></tr>
+		<tr><th class="sub" colspan="2">${keys[ppos]:-President}</th></tr>
 		<tr><td class="label">name:           </td><td>${keys[pname]}</td></tr>
-		<tr valign="top"><td class="addr" >address:</td><td>${keys[paddr]}</td></tr>
+		<tr><td class="addr" >address:</td><td>${keys[paddr]}</td></tr>
 		<tr><td class="label">email:          </td><td>${keys[pemail]}</td></tr>
 		<tr><td class="label">phone:          </td><td>${keys[pphone]}</td></tr>
 		<tr><td class="label">fax:            </td><td>${keys[pfax]}</td></tr>
 		
-		<tr valign="middle"><th align="left" colspan="2"><h3>${keys[gpos]:-Secretary}</h3></th></tr>
+		<tr><th class="sub" colspan="2">${keys[gpos]:-Secretary}</th></tr>
 		<tr><td class="label">name:           </td><td>${keys[gname]}</td></tr>
-		<tr valign="top"><td class="addr" >address:</td><td>${keys[gaddr]}</td></tr>
+		<tr><td class="addr" >address:</td><td>${keys[gaddr]}</td></tr>
 		<tr><td class="label">email:          </td><td>${keys[gemail]}</td></tr>
 		<tr><td class="label">phone:          </td><td>${keys[gphone]}</td></tr>
 		<tr><td class="label">fax:            </td><td>${keys[gfax]}</td></tr>
 		
-		<tr valign="middle"><th align="left" colspan="2"><h3>${keys[fpos]:-Treasurer}</h3></th></tr>
+		<tr><th class="sub" colspan="2">${keys[fpos]:-Treasurer}</th></tr>
 		<tr><td class="label">name:           </td><td>${keys[fname]}</td></tr>
-		<tr valign="top"><td class="addr" >address:</td><td>${keys[faddr]}</td></tr>
+		<tr><td class="addr" >address:</td><td>${keys[faddr]}</td></tr>
 		<tr><td class="label">email:          </td><td>${keys[femail]}</td></tr>
 		<tr><td class="label">phone:          </td><td>${keys[fphone]}</td></tr>
 		<tr><td class="label">fax:            </td><td>${keys[ffax]}</td></tr>
@@ -744,7 +764,7 @@ makelugs.html() {
 	while read -r l; do
 	   if [[ $l =~ :\ *\</td\> ]]; then		# content line?
 	      keep=true					# yes, keep <h3> header
-	   elif [[ $l =~ \</h3\>\</th\>\</tr\> ]]; then	# <h3> header?
+	   elif [[ $l =~ class=\"sub\" ]]; then		# sub header?
 	      $keep || continue				# keep it if keep was set true, skip otherwise
 	      keep=false				# not a content line, so set keep false
 	   else
