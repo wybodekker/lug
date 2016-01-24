@@ -36,9 +36,6 @@ Options:
 		lugs.html
 		index.html
 		links.inc
-		pagehead.inc
-		pagetail1.inc
-		pagetail2.inc
 -s,--sync[=STR]	Synchronize the lug page at |www.ntg.nl/STR| with the current directory
 		The default for |STR| is |lug| 
 -c,--clean	Remove all files that can be re-created
@@ -52,6 +49,10 @@ LUG Database, currently: U{www.ntg.nl/lug}{www.ntg.nl/lug}.
 Before execution, the directory must contain at least"
 - the script (as said)
 - a subdirectory containing one text file for each LUG
+The HTML files depend 4 files in the parent directory: 
+|ntg.css|, |1blok1e.inc|, |1blok2e.inc|, and |1blok4e.inc|.
+
+The |lugs.rb| script must be moved to the |cgi-bin| directory.
 
 When people send new data by using the forms of the site, they do so by 
 submitting the form, which causes an email with raw data to be sent to
@@ -78,7 +79,7 @@ of the treasurer of The Netherlands he can run:
 
 	$ ./lug
 	code=nl
-	femail=wybodekker@xs4all.nl
+	femail=wybo@dekkerdocumenten.nl
 	^D
 
 Synchronize the website (|www.ntg.nl/lug|) with the current directory:
@@ -164,7 +165,7 @@ DOC
 Clean() {
    clean
    rm -f *.html labels.* lugs.{html,pdf,tex} \
-	links.inc pagehead.inc pagetail1.inc pagetail2.inc utf82html
+	links.inc utf82html
 }
 
 <<'DOC' #------ function makeMakefile ------------------------------------------
@@ -188,7 +189,7 @@ makeMakefile() {
 		PDFLATEX='xelatex -interaction=batchmode' texi2dvi -p -q --mostly-clean \$< 2>/tmp/\$\$ || cat /tmp/\$\$
 	all:	$(echo -n ${db[@]} |sed 's/ /.html /g').html \
 		utf82html index.html lugs.html \
-		links.inc pagetail1.inc pagetail2.inc pagehead.inc \
+		links.inc \
 		lugs.pdf labels.pdf
 	$(for i in ${db[@]}; do echo "$i.html: lugs/$i utf82html; ./lug $i"; done)
 	labels.pdf: \$(BASEFILES)
@@ -206,179 +207,13 @@ makeMakefile() {
 	links.inc: \$(BASEFILES)
 		./lug --extras=links.inc
 
-	pagehead.inc:
-		./lug --extras=pagehead.inc
-
-	pagetail1.inc:
-		./lug --extras=pagetail1.inc
-
-	pagetail2.inc:
-		./lug --extras=pagetail2.inc
-
 	clean:
-		rm -rf *.html labels.* lugs.* links.inc pagehead.inc pagetail1.inc pagetail2.inc utf82html Makefile
+		rm -rf *.html labels.* lugs.* links.inc utf82html Makefile
 
 	utf82html: utf82html.c
 		cc -o utf82html utf82html.c
 
 EOF
-}
-
-<<'DOC' #------ function makepagehead.inc --------------------------------------
-= makepagehead.inc
-parameters:	-
-description:	Create the file |pagehead.inc|
-globals  set:	-
-globals used:	-
-returns:	0
-DOC
-#-------------------------------------------------------------------------------
-makepagehead.inc() {
-   cat <<-'EOF' >pagehead.inc
-	<?xml version="1.0" encoding="ISO-8859-1"?>
-	<!DOCTYPE html
-	PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
-	"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd" >
-	<html xmlns="http://www.w3.org/1999/xhtml">
-	<head profile="http://www.w3.org/2005/10/profile">
-	<link rel="stylesheet" type="text/css" href="../ntg.css"/>
-	<link rel="icon" type="image/png" href="../graphics/favicon.ico"/>
-	<meta http-equiv="Content-language" content="nl"/>
-	<meta http-equiv="Content-type" content="text/html; charset=UTF-8"/>
-	<meta name="robots" content="index, follow"/>
-	<meta name="description" content="Nederlandstalige TeX Gebruikersgroep"/>
-	<meta name="keywords" content="TeX LaTeX ConTeXt Metafont MetaPost typesetting NTG gebruikersgroep"/>
-	<meta name="DC.Title" content="Nederlandstalige TeX Gebruikersgroep"/>
-	<meta name="DC.Creator" content="Erik Frambach"/>
-	<meta name="DC.Subject" content="Nederlandstalige TeX Gebruikersgroep"/>
-	<meta name="DC.Description" content="Nederlandstalige TeX Gebruikersgroep"/>
-	<meta name="DC.Publisher" content="Nederlandstalige TeX Gebruikersgroep"/>
-	<meta name="DC.Date" content="2002-05-14"/>
-	<meta name="DC.Type" content="Data"/>
-	<meta name="DC.Format" content="text/html"/>
-	<meta name="DC.Source" content="original"/>
-	<meta name="DC.Language" content="nl"/>
-	<meta name="DC.Rights" content="All rights reserved by NTG"/>
-	<link rev="made" href="mailto:info@ntg.nl"/>
-	<style type="text/css"> 
-	textarea,input,p#copyright { font-size: x-small; vertical-align:middle }
-	td,th { vertical-align:middle }
-	table#luginfo { font-size: small }
-	tr.mainhead, tr.mainhead * {
-	font-family: Verdana, sans-serif;
-	color: #fff;
-	background-color: #068; }
-	</style>
-	<title>De Nederlandstalige TeX Gebruikersgroep</title>
-	</head>
-	<body>
-	<div id="everything">
-	<div id="header">
-	<a href="../index.html" title="NTG homepage"><img
-	src="../graphics/ntglogo.png" alt="NTG"/></a>
-	<p>Nederlandstalige TeX Gebruikersgroep</p>
-	<form method="post" action="/cgi-bin/websearch.pl">
-	<p><input type="text" name="terms" size="30" value=""/>
-	<input type="submit" value="Zoek"/></p>
-	</form>
-	</div>
-	<div id="notheader">
-	<div id="main">
-	<h1>TeX user groups around the world</h1>
-	EOF
-}
-
-<<'DOC' #------ function makepagetail1.inc --------------------------------------
-= makepagetail1.inc
-parameters:	-
-description:	Create the file |pagetail1.inc|
-globals  set:	-
-globals used:	-
-returns:	0
-DOC
-#-------------------------------------------------------------------------------
-makepagetail1.inc() {
-   cat <<-'EOF' >pagetail1.inc
-	</div>
-	<ul id="links">
-	<li><a href="../zoeken.html" title="zoeken op de NTG-site">zoeken</a></li>
-	<li><a href="../voorleden.html" title="alleen voor
-	NTG-leden">alleen voor leden</a></li>
-	<li><a href="../nieuws.html" title="nieuws">nieuws</a></li>
-	<li>over TeX
-	<ul>
-	 <li><a href="../watistex.html" title="wat is TeX?">wat is TeX</a></li>
-	<li><a href="../watislatex.html" title="wat is LaTeX?">wat is
-	LaTeX</a></li>
-	 <li><a href="../watiscontext.html" title="wat is ConTeXt?">wat is
-	ConTeXt</a></li>
-	 <li><a href="../watismf.html" title="wat is Metafont?">wat is
-	Metafont</a></li>
-	 <li><a href="../watismp.html" title="wat is MetaPost?">wat is
-	MetaPost</a></li>
-	 <li><a href="../software.html" title="TeX-software">software</a></li>
-	<li><a href="../faq.html" title="Frequently Asked
-	Questions">FAQ's</a></li>
-	 <li><a href="../doc/index.html" title="literatuur">literatuur</a></li>
-	</ul></li>
-	<li>over de NTG
-	<ul> <li><a href="../doelstelling.html" title="doelstelling">doelstelling</a></li>
-	 <li><a href="../activiteiten.html" title="activiteiten">activiteiten</a></li>
-	 <li><a href="../bestuur.html" title="bestuur">bestuur</a></li>
-	 <li><a href="../statuten.html" title="statuten">statuten</a></li>
-	 <li><a href="../lidmaatschap.html" title="lidmaatschap">lidmaatschap</a></li>
-	</ul></li>
-	<li>internationaal
-	<ul>
-	<li><a
-	href="../lug/index.html"
-	title="local TeX user groups">local user groups</a></li>
-	<li><a
-	href="../conferenties.html"
-	title="conferenties">conferenties</a></li>
-	</ul></li>
-	<li>publicaties
-	<ul>
-	 <li><a href="../maps.html" title="NTG tijdschift MAPS">MAPS</a></li>
-	 <li><a href="../publicaties.html#internationaal" title="tijdschriften
-	 wereldwijd">internationaal</a></li>
-	</ul></li>
-	<li>evenementen
-	<ul>
-	 <li><a href="../bijeen/" title="NTG-bijeenkomsten">NTG-bijeenkomsten</a></li>
-	<li><a href="http://texcalendar.dante.de/year.php?lug=All&amp;month=1&amp;lang=nl"
-	       title="internationale kalender">TeX-kalender</a></li>
-	</ul></li>
-	<li>contact
-	<ul>
-	 <li><a href="../lug/nl.html" title="adressen">adressen</a></li>
-	 <li><a href="../mail.html" title="mailing lists">mailing lists</a></li>
-	</ul></li>
-	 <li><a href="../links.html" title="links">links</a></li>
-	 <li><a href="../english.html" title="in English">in English</a></li>
-	</ul>
-	</div>
-
-	<p id="copyright">&copy; NTG 2010; laatst gewijzigd op 
-	EOF
-}
-
-<<'DOC' #------ function makepagetail2.inc --------------------------------------
-= makepagetail2.inc
-parameters:	-
-description:	Create the file |pagetail2.inc|
-globals  set:	-
-globals used:	-
-returns:	0
-DOC
-#-------------------------------------------------------------------------------
-makepagetail2.inc() {
-   cat <<-'EOF' >pagetail2.inc
-	</p>
-	</div>
-	</body>
-	</html>
-	EOF
 }
 
 <<'DOC' #------ function makeutf82html.c --------------------------------------
@@ -518,7 +353,10 @@ makexx.html() {
    local www
    [[ -n ${keys[www]} ]] && www='<a href="http://'${keys[www]}'">(Here is this lug'"'"'s website)</a>'
    cat <<-EOF |./utf82html >$1.html
-	<!--#include virtual="pagehead.inc" -->
+	<!--#include virtual="../1blok1e.inc" -->
+	<title>${keys[full]}</title>
+	<!--#include virtual="../1blok2e.inc" -->
+	<h1>TeX user groups around the world</h1>
 	<h2>${keys[full]}</h2>
 	<ul>
 	  <li>Changes won't be instant, but are mailed to the maintainer</li>
@@ -526,7 +364,7 @@ makexx.html() {
 	  <li>Enter phone numbers starting with +, then the country code et cetera,<br>
 	  no whitespace, hyphens or other punctuation.</li>
 	</ul>
-	<form id="lugform" name="reaction" method="post" action="http://www.ntg.nl/cgi-bin/lugs.pl">
+	<form id="lugform" name="reaction" method="post" action="/cgi-bin/lugs.rb">
 	  <input size="23" type="hidden" value="${keys[code]}" name="code">
 	  Links to other User Group correction forms:<p>
 	  <!--#include virtual="links.inc" --><p>
@@ -659,11 +497,16 @@ makexx.html() {
 	    <tr class="mainhead">
 	      <th colspan="4" align="center">submission of corrected data; enter your email address and password first!</th>
 	    </tr>
+	    <!--
+	    <tr><td></td><td align="center" colspan="2" ><font color="red"><b>Currently no changes can be submitted</font></b></td><td></td></tr>
+	    <tr><td></td><td align="center" colspan="2" ><font color="red"><b>due to technical problems</font></b></td><td></td></tr>
+	    <tr><td></td><td align="center" colspan="2" ><font color="red"><b>Please try again later.</font></b></td><td></td></tr>
+	    -->
 	    <tr>
 	      <td></td>
 	      <td align="right">password</td>
 	      <td><input size="23" name="password"></td>
-	      <td><font size="1">obtain from wybo@xs4all.nl</font></td>
+	      <td><font size="1">obtain from wybo@dekkerdocumenten.nl</font></td>
 	    </tr>
 	    <tr>
 	      <td></td>
@@ -680,11 +523,11 @@ makexx.html() {
 	  Links to other User Group correction forms:<p>
 	  <!--#include virtual="links.inc" -->
 	</form>
-	<!--#include virtual="pagetail1.inc" -->
-	<!--#config timefmt="%A %B %d, %Y %X:%Z" -->
+	<!--#include virtual="../1blok4e.inc" -->
+	<!--#config timefmt="%Y-%m-%d %H:%M" -->
 	<!--#echo var="LAST_MODIFIED" -->
 	by <a href="mailto:$adminemail">$adminemail</a>
-	<!--#include virtual="pagetail2.inc" -->
+	</p> </div> </body> </html>
 	EOF
 }
 
@@ -700,7 +543,10 @@ DOC
 makeindex.html() {
    local content=$(for i in ${db[@]}; do echo "<tr><td>$i</td><td><a href=\"$i.html\">${fullname[$i]}</a></td></tr>"; done)
    cat <<-EOF |./utf82html >index.html
-	<!--#include virtual="pagehead.inc" -->
+	<!--#include virtual="../1blok1e.inc" -->
+	<title>Nederlandstalige TeX Gebruikersgroep</title>
+	<!--#include virtual="../1blok2e.inc" -->
+	<h1>TeX user groups around the world</h1>
 	<table border="0" cellspacing="0" cellpadding="10">
 	<tr valign="top"><td width="67%">
 	This page presents electronic information about TeX User Groups around 
@@ -714,7 +560,7 @@ makeindex.html() {
 	group data by editing the data on-line and then hitting the Send
 	button. This will mail the changed data to the maintainer of this page.
 	<p><b>New</b> user groups can request an entry by sending an
-	email to wybodekker at xs4all.nl
+	email to wybodekker@dekkerdocumenten.nl
 	<ul>
 	<li>Please enter ASCII characters (decimal 32-126) only
 	<li>use TeX for accents
@@ -755,11 +601,11 @@ makeindex.html() {
 	<td><table>
 	$content
 	</table></td></tr></table>
-	<!--#include virtual="pagetail1.inc" -->
-	<!--#config timefmt="%A %B %d %Y %X:%Z" -->
+	<!--#include virtual="../1blok4e.inc" -->
+	<!--#config timefmt="%Y-%m-%d %H:%M" -->
 	<!--#echo var="LAST_MODIFIED" -->
 	by <a href="mailto:$adminemail">$adminemail</a>
-	<!--#include virtual="pagetail2.inc" -->
+	</p></div></body></html>
 	EOF
 }
 
