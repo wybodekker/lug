@@ -28,7 +28,7 @@ pname	Kaveh Bazargan
 paddr	P.O. Box 2311;Portland, OR 97208;USA
 pemail	president@tug.org
 pphone	+15032239994
-pfax	+12062033960
+pfax	+18153013568
 
 # General matters:
 gpos	Secretary
@@ -40,7 +40,7 @@ gfax
 
 # Finance matters:
 fpos	Treasurer
-fname	Karl Berry
+fname	Klaus Hoeppner
 faddr	
 femail	treasurer@tug.org
 fphone	
