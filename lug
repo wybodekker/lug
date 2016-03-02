@@ -1,7 +1,7 @@
 #!/bin/bash
 
-version=2.02
-myname=$(basename $0)
+version=2.03
+myname=$(basename "$0")
 
 <<'DOC'
 = lug - create and edit TeX Local User Group web pages
@@ -9,33 +9,38 @@ myname=$(basename $0)
 = Synopsis
 lug [options] [lug-code]	
 
-lug can be used to maintain the TeX Local User Group web pages, currently
-located at www.ntg.nl/lug.
-Without options, reads key=value pairs, possibly embedded in the body of a
-mail as sent by a web form like U{www.ntg.nl/lug/nl.html}{here}.
-You can feed the complete email (after saving it) to lug, or you can paste
-its content to standard input.
+Recreate all files:
 
-For testing, you may want to make a copy and run it from there:
+    $ lug --full	
 
-   $ cp -a /var/www/html/lug /var/www/html/lugtest
-   $ cd /var/www/html/lugtest
-   $ ./lug --help
-   $ (more lug calls)
+Synchronize the web site with the local directory:
 
-Finally look at the results in http://www.ntg.nl/lugtest
+    $ lug --sync 
 
-Options:
+Synchronize a test directory on the web site with the local directory:
+
+    $ lug --sync=lugtest
+
+Correct the treasurer's email address in the local data for the Netherlands: 
+
+    $ ./lug
+    code=nl
+    femail=wybo@dekkerdocumenten.nl
+    ^D
+
+Apply corrections sent by email:
+
+    $ lug
+    < paste the email contents to standard input >
+    ^D
+
+= Options
 -h,--help	Print this help and exit
 -H,--Help	Print full documentation via less and exit
 -V,--version	Print version and exit
 -f,--full	Re-create all files
--e,--extras=STR	Re-create STR, where STR can be:
-		labels.pdf
-		lugs.pdf
-		lugs.html
-		index.html
-		links.inc
+-e,--extras=STR	Re-create STR, where STR can be one of:
+		labels.pdf lugs.pdf lugs.html index.html links.inc
 -s,--sync[=STR]	Synchronize the lug page at |www.ntg.nl/STR| with the current directory
 		The default for |STR| is |lug| 
 -c,--clean	Remove all files that can be re-created
@@ -44,15 +49,11 @@ Options:
 lug can be used to to (re-)create the web pages of the LUG database.
 This script must be executed in its own directory. After the script has
 been executed, this directory will contain the web site for the Electronic
-LUG Database, currently: U{www.ntg.nl/lug}{www.ntg.nl/lug}.
+LUG Database, currently: [www.ntg.nl/lug].
 
-Before execution, the directory must contain at least"
+Before execution, the directory must contain at least:
 - the script (as said)
 - a subdirectory containing one text file for each LUG
-The HTML files depend 4 files in the parent directory: 
-|ntg.css|, |1blok1e.inc|, |1blok2e.inc|, and |1blok4e.inc|.
-
-The |lugs.rb| script must be moved to the |cgi-bin| directory.
 
 When people send new data by using the forms of the site, they do so by 
 submitting the form, which causes an email with raw data to be sent to
@@ -62,7 +63,7 @@ An administrator should verify the password reported in the email and then
 cd to this directory, or to a copy of it on his own computer, and he should
 then run:
 
-	$ ./lug
+    $ ./lug
 
 lug waits for data, which it can be given by cut (from the email) and paste
 (to standard input). By ending the input with |^D|, lug corrects the data in
@@ -71,59 +72,60 @@ the directory `lugs'
 It is of course also possible to save the contents of the email into a file 
 and then run:
 
-	$ ./lug <file
+    $ ./lug <file
 
 The administrator can make small correction to one country by giving the
 necessary input on the command line. For example, to change the email address
 of the treasurer of The Netherlands he can run:
 
-	$ ./lug
-	code=nl
-	femail=wybo@dekkerdocumenten.nl
-	^D
+    $ ./lug
+    code=nl
+    femail=wybo@dekkerdocumenten.nl
+    ^D
 
 Synchronize the website (|www.ntg.nl/lug|) with the current directory:
 
-	./lug --sync
+    $ ./lug --sync
 
 Or, for testing purposes, synchronize |www.ntg.nl/lugtest|:
 
-	./lug --sync=lugtest
+    $ ./lug --sync=lugtest
 
 or, shorter:
 
-	./lug -slugtest
+    $ ./lug -slugtest
 
 Remove everything that can be regenerated:
 
-	lug --clean
+    $ ./lug --clean
 
 Regenerate everything: 
 
-	lug --full
+    $ ./lug --full
 
-= Author and copyright
-Author	Wybo Dekker
-Email	U{wybo@dekkerdocumenten.nl}{wybo@dekkerdocumenten.nl}
-License	Released under the U{www.gnu.org/copyleft/gpl.html}{GNU General Public License}
+= Author
+[Wybo Dekker](wybo@dekkerdocumenten.nl)
+
+= Copyright
+Released under the [GNU General Public License](www.gnu.org/copyleft/gpl.html)
 DOC
-
-    die() { echo -e "$myname: $Err$@$Nor" 1>&2; exit 1; }
-   Warn() { echo -e "$myname: $War$@$Nor" 1>&2; }
-   warn() { $verbose && Warn $@; }
-   help() { sed -n '/^= Synopsis/,/^= /p' $0|sed '1s/.*/Usage:/;/^= /d'; exit; }
-helpall() { sed -n '/^<<.DOC.$/,/^DOC$/p' $0|sed -n '1d;$d;p'|less; exit; }
-version() { echo $version; exit; }
-install() { which instscript>&/dev/null && instscript -zp $myname
-            cd ..
-            zip -Drqq lug/lug-$version.zip lug/{images,lugs,lugs.rb}
+     _m() { printf "$myname: [3%s;1m%s[0m\n" "$1" "$2";1>&2; }
+    die() { _m 1 "$1" 1>&2; exit 1; }
+   Warn() { _m 5 "$1" 1>&2; }
+   help() { sed -n '/^= Syno/,/^= Desc/p' "$0"|
+            sed '1s/.*/Usage:/;/^= /d'
             exit
           }
-
-Nor='\e[0m'    # reset color	]
-Err='\e[31;1m' # light red	]
-War='\e[35;1m' # light magenta	]
-
+helpall() { sed -n -e '/^<<.DOC.$/,/^DOC$/p' "$0"|
+            sed -n -e '1d;$d;p'|
+            less
+            exit
+          }
+version() { echo "$version"; exit; }
+install() { which instscript>&/dev/null &&
+            instscript --markdown "$myname"
+            exit
+          }
 
 <<'DOC' #------ function setkeys ----------------------------------------------- 
 = setkeys
@@ -140,7 +142,7 @@ setkeys() { # code semicolonreplacement ampersandreplacement
       [[ $k = '' || $k =~ ^# ]] && continue
       [[ $k =~ addr$ ]] && v=${v//;/$2}
       keys["$k"]="${v//&/$3}"
-   done <lugs/$1
+   done <lugs/"$1"
 }
 
 <<'DOC' #------ function clean -------------------------------------------------
@@ -168,7 +170,7 @@ DOC
 #-------------------------------------------------------------------------------
 Clean() {
    clean
-   rm -f *.html labels.* lugs.{html,pdf,tex} \
+   rm -f -- *.html labels.* lugs.{html,pdf,tex} \
 	links.inc utf82html
 }
 
@@ -184,25 +186,22 @@ DOC
 makeMakefile() {
    local i
    cat<<EOF |sed 's/\t//' > Makefile
-	BASEFILES = $(for i in ${db[@]}; do echo -n lugs/$i' '; done)
+	BASEFILES = $(sed "s=\([a-z]\+\)=lugs/\1=g" <<<"${db[@]}")
 
 	.SUFFIXES: .tex .pdf
 
 	.tex.pdf:
 		PDFLATEX='xelatex -recorder -interaction=batchmode' texi2dvi -p -q \$< 2>/tmp/\$\$ || cat /tmp/\$\$
 		PDFLATEX='xelatex -interaction=batchmode' texi2dvi -p -q --mostly-clean \$< 2>/tmp/\$\$ || cat /tmp/\$\$
-	all:	$(echo -n ${db[@]} |sed 's/ /.html /g').html \
-		utf82html index.html lugs.html \
-		links.inc \
-		lugs.pdf labels.pdf
-	$(for i in ${db[@]}; do echo "$i.html: lugs/$i utf82html; ./lug $i"; done)
+	all:	utf82html $(sed 's=\([a-z]\+\)=\1.html=g' <<<"${db[@]}") index.html lugs.html links.inc  lugs.pdf labels.pdf
+	$(sed "s=\([a-z]\+\) *=\1.html: lugs/\1; ./lug \1\n=g" <<<"${db[@]}")
 	labels.pdf: \$(BASEFILES)
 		./lug --extras=labels.pdf
 
 	lugs.pdf: \$(BASEFILES)
 		./lug --extras=lugs.pdf
 
-	lugs.html: \$(BASEFILES)
+	lugs.html: \$(BASEFILES) $(sed "s= $==;s=\([a-z]\+\)=images/\1.png=g" <<<"${db[@]}")
 		./lug --extras=lugs.html
 
 	index.html: \$(BASEFILES)
@@ -353,95 +352,94 @@ DOC
 #-------------------------------------------------------------------------------
 makexx.html() {
    [[ -n ${db[$1]} ]] || die "Unknown country code $1"
-   setkeys $1 "\n" '&amp;'
+   setkeys "$1" "\n" '&amp;'
    local www
-   [[ -n ${keys[www]} ]] && www='<a href="http://'${keys[www]}'">(Here is this lug'"'"'s website)</a>'
+   [[ -n ${keys[www]} ]] && www='<a class="lug" href="http://'${keys[www]}'">(Here is this lug'"'"'s website)</a>'
    cat <<-EOF |./utf82html >$1.html
-	<!--#include virtual="../1blok1e.inc" -->
-	<title>${keys[full]}</title>
-	<!--#include virtual="../1blok2e.inc" -->
-	<h1>TeX user groups around the world</h1>
+	<!--#include virtual="../1blok1.inc" --> <title>TeX User Groups around the world</title>
+	<!--#include virtual="../1blok2.inc" -->    <h1>TeX User Groups around the world</h1><p/>
 	<h2>${keys[full]}</h2>
 	<ul>
 	  <li>Changes won't be instant, but are mailed to the maintainer</li>
 	  <li>Use either TeX notation or accented characters for accents.</li>
-	  <li>Enter phone numbers starting with +, then the country code et cetera,<br>
+	  <li>Enter phone numbers starting with +, then the country code et cetera,<br/>
 	  no whitespace, hyphens or other punctuation.</li>
 	</ul>
-	<form id="lugform" name="reaction" method="post" action="/cgi-bin/lugs.rb">
-	  <input size="23" type="hidden" value="${keys[code]}" name="code">
-	  Links to other User Group correction forms:<p>
-	  <!--#include virtual="links.inc" --><p>
+	<form id="lugform" method="post" action="/cgi-bin/lugs.rb">
+	  <div>
+	  <input type="hidden" value="${keys[code]}" name="code"/>
+	  Links to other User Group correction forms:<br/>
+	  <!--#include virtual="links.inc" -->
 	  <table id="luginfo" border="0" cellspacing="3" summary="form">
-	    <tr class="mainhead">
-	      <th colspan="4" align="center">${keys[code]} - ${keys[country]} $www</th>
+	    <tr>
+	      <th colspan="4" class="lug">${keys[code]} - ${keys[country]} $www</th>
 	    </tr>
 	    <tr>
 	      <td align="right">full name</td>
 	      <td>
-	      <textarea cols="21" rows="2" name="full">
+	      <textarea class="lug" cols="20" rows="2" name="full">
 	${keys[full]}
 	</textarea></td>
 	      <td align="right">periodical</td>
 	      <td>
-	      <textarea cols="21" rows="2" name="publ">
+	      <textarea class="lug" cols="20" rows="2" name="publ">
 	${keys[publ]}
 	</textarea></td>
 	    </tr>
 	    <tr>
 	      <td align="right">short name</td>
-	      <td><input size="23" value="${keys[short]}" name="short"></td>
+	      <td><input class="lug" value="${keys[short]}" name="short"/></td>
 	      <td align="right">editor</td>
-	      <td><input size="23" value="${keys[editor]}" name="editor"></td>
+	      <td><input class="lug" value="${keys[editor]}" name="editor"/></td>
 	    </tr>
 	    <tr>
 	      <td align="right"><a href="http://www.lingoes.net/en/translator/langcode.htm">language(s)</a></td>
-	      <td><input size="23" value="${keys[lang]}" name="lang"></td>
+	      <td><input class="lug" value="${keys[lang]}" name="lang"/></td>
 	      <td align="right">editor email</td>
-	      <td><input size="23" value="${keys[eemail]}" name="eemail"></td>
+	      <td><input class="lug" value="${keys[eemail]}" name="eemail"/></td>
 	    </tr>
 	    <tr>
 	      <td align="right">members</td>
-	      <td><input size="23" value="${keys[members]}" name="members"></td>
+	      <td><input class="lug" value="${keys[members]}" name="members"/></td>
 	    </tr>
 	    <tr>
 	      <td align="right">email</td>
-	      <td><input size="23" value="${keys[email]}" name="email"></td>
+	      <td><input class="lug" value="${keys[email]}" name="email"/></td>
 	      <td align="right">bank</td>
-	      <td><input size="23" value="${keys[bank]}" name="bank"></td>
+	      <td><input class="lug" value="${keys[bank]}" name="bank"/></td>
 	    </tr>
 	    <tr>
 	      <td align="right">web site</td>
-	      <td><input size="23" value="${keys[www]}" name="www"></td>
+	      <td><input class="lug" value="${keys[www]}" name="www"/></td>
 	      <td align="right">bank account</td>
-	      <td><input size="23" value="${keys[bacc]}" name="bacc"></td>
+	      <td><input class="lug" value="${keys[bacc]}" name="bacc"/></td>
 	    </tr>
 	    <tr>
 	      <td align="right">mailing list</td>
-	      <td><input size="23" value="${keys[list]}" name="list"></td>
+	      <td><input class="lug" value="${keys[list]}" name="list"/></td>
 	      <td align="right">swift code</td>
-	      <td><input size="23" value="${keys[bcode]}" name="bcode"></td>
+	      <td><input class="lug" value="${keys[bcode]}" name="bcode"/></td>
 	    </tr>
 	    <tr>
 	      <td align="right">subscribe at</td>
-	      <td><input size="23" value="${keys[subscr]}" name="subscr"></td>
+	      <td><input class="lug" value="${keys[subscr]}" name="subscr"/></td>
 	      <td align="right">routing no/BIC</td>
-	      <td><input size="23" value="${keys[brout]}" name="brout"></td>
+	      <td><input class="lug" value="${keys[brout]}" name="brout"/></td>
 	    </tr>
 	    <tr>
 	      <td align="right">address</td>
 	      <td>
-	      <textarea cols="21" rows="6" name="addr">
-	$(echo -e ${keys[addr]})
+	      <textarea class="lug" cols="20" rows="6" name="addr">
+	$(echo -e "${keys[addr]}")
 	</textarea></td>
 	      <td align="right">bank address</td>
 	      <td>
-	      <textarea cols="21" rows="6" name="baddr">
-	$(echo -e ${keys[baddr]})
+	      <textarea class="lug" cols="20" rows="6" name="baddr">
+	$(echo -e "${keys[baddr]}")
 	</textarea></td>
 	    </tr>
-	    <tr class="mainhead">
-	      <th colspan="4" align="center">contact addresses</th>
+	    <tr>
+	      <th colspan="4" class="lug">contact addresses</th>
 	    </tr>
 	    <tr>
 	      <td>&nbsp;</td>
@@ -451,87 +449,85 @@ makexx.html() {
 	    </tr>
 	    <tr>
 	      <td align="right">position</td>
-	      <td><input size="23" value="${keys[ppos]}" name="ppos"></td>
-	      <td><input size="23" value="${keys[gpos]}" name="gpos"></td>
-	      <td><input size="23" value="${keys[fpos]}" name="fpos"></td>
+	      <td><input class="lug" value="${keys[ppos]}" name="ppos"/></td>
+	      <td><input class="lug" value="${keys[gpos]}" name="gpos"/></td>
+	      <td><input class="lug" value="${keys[fpos]}" name="fpos"/></td>
 	    </tr>
 	    <tr>
 	      <td align="right">name</td>
-	      <td><input size="23" value="${keys[pname]}" name="pname"></td>
-	      <td><input size="23" value="${keys[gname]}" name="gname"></td>
-	      <td><input size="23" value="${keys[fname]}" name="fname"></td>
+	      <td><input class="lug" value="${keys[pname]}" name="pname"/></td>
+	      <td><input class="lug" value="${keys[gname]}" name="gname"/></td>
+	      <td><input class="lug" value="${keys[fname]}" name="fname"/></td>
 	    </tr>
 	    <tr>
 	      <td align="right">address</td>
 	      <td>
-	      <textarea cols="21" rows="6" name="paddr">
-	$(echo -e ${keys[paddr]})
+	      <textarea class="lug" cols="20" rows="6" name="paddr">
+	$(echo -e "${keys[paddr]}")
 	</textarea></td>
 	      <td>
-	      <textarea cols="21" rows="6" name="gaddr">
-	$(echo -e ${keys[gaddr]})
+	      <textarea class="lug" cols="20" rows="6" name="gaddr">
+	$(echo -e "${keys[gaddr]}")
 	</textarea></td>
 	      <td>
-	      <textarea cols="21" rows="6" name="faddr">
-	$(echo -e ${keys[faddr]})
+	      <textarea class="lug" cols="20" rows="6" name="faddr">
+	$(echo -e "${keys[faddr]}")
 	</textarea></td>
 	    </tr>
 	    <tr>
 	      <td align="right">email</td>
-	      <td><input size="23" value="${keys[pemail]}" name="pemail"></td>
-	      <td><input size="23" value="${keys[gemail]}" name="gemail"></td>
-	      <td><input size="23" value="${keys[femail]}" name="femail"></td>
+	      <td><input class="lug" value="${keys[pemail]}" name="pemail"/></td>
+	      <td><input class="lug" value="${keys[gemail]}" name="gemail"/></td>
+	      <td><input class="lug" value="${keys[femail]}" name="femail"/></td>
 	    </tr>
 	    <tr>
 	      <td align="right">phone</td>
-	      <td><input size="23" value="${keys[pphone]}" name="pphone"></td>
-	      <td><input size="23" value="${keys[gphone]}" name="gphone"></td>
-	      <td><input size="23" value="${keys[fphone]}" name="fphone"></td>
+	      <td><input class="lug" value="${keys[pphone]}" name="pphone"/></td>
+	      <td><input class="lug" value="${keys[gphone]}" name="gphone"/></td>
+	      <td><input class="lug" value="${keys[fphone]}" name="fphone"/></td>
 	    </tr>
 	    <tr>
 	      <td align="right">fax</td>
-	      <td><input size="23" value="${keys[pfax]}" name="pfax"></td>
-	      <td><input size="23" value="${keys[gfax]}" name="gfax"></td>
-	      <td><input size="23" value="${keys[ffax]}" name="ffax"></td>
+	      <td><input class="lug" value="${keys[pfax]}" name="pfax"/></td>
+	      <td><input class="lug" value="${keys[gfax]}" name="gfax"/></td>
+	      <td><input class="lug" value="${keys[ffax]}" name="ffax"/></td>
+	    </tr>
+	    <tr><th></th><th></th>
+	      <th align="center"><a href="lugs/${keys[code]}">download data</a></th>
 	    </tr>
 	    <tr>
-	      <td></td>
-	      <th align="left"><a href="lugs/${keys[code]}">download data</a></th>
-	    </tr>
-	    <tr class="mainhead">
-	      <th colspan="4" align="center">submission of corrected data; enter your email address and password first!</th>
+	      <th colspan="4" class="lug">submission of corrected data; enter your email address and password first!</th>
 	    </tr>
 	    <!--
-	    <tr><td></td><td align="center" colspan="2" ><font color="red"><b>Currently no changes can be submitted</font></b></td><td></td></tr>
-	    <tr><td></td><td align="center" colspan="2" ><font color="red"><b>due to technical problems</font></b></td><td></td></tr>
-	    <tr><td></td><td align="center" colspan="2" ><font color="red"><b>Please try again later.</font></b></td><td></td></tr>
+	    <tr><td></td><td align="center" colspan="2" ><span class="red"><b>Currently no changes can be submitted</span></b></td><td></td></tr>
+	    <tr><td></td><td align="center" colspan="2" ><span class="red"><b>due to technical problems</span></b></td><td></td></tr>
+	    <tr><td></td><td align="center" colspan="2" ><span class="red"><b>Please try again later.</span></b></td><td></td></tr>
 	    -->
 	    <tr>
 	      <td></td>
 	      <td align="right">password</td>
-	      <td><input size="23" name="password"></td>
-	      <td><font size="1">obtain from wybo@dekkerdocumenten.nl</font></td>
+	      <td><input class="lug" name="password"/></td>
+	      <td><small>obtain from wybo@dekkerdocumenten.nl</small></td>
 	    </tr>
 	    <tr>
 	      <td></td>
 	      <td align="right">your email address</td>
-	      <td><input size="23" name="submitemail"></td>
-	      <td><font size="1">needed in case we have questions</font></td>
+	      <td><input class="lug" name="submitemail"/></td>
+	      <td><small>needed in case we have questions</small></td>
 	    </tr>
 	    <tr>
 	      <td></td>
 	      <td></td>
-	      <td align="left"><input type="submit" value="submit corrected data"></td>
+	      <td align="left"><input class="lug" type="submit" value="submit corrected data"/></td>
 	    </tr>
-	  </table><p>
-	  Links to other User Group correction forms:<p>
+	  </table>
+	  <p>Links to other User Group correction forms:</p>
 	  <!--#include virtual="links.inc" -->
+	  </div>
 	</form>
-	<!--#include virtual="../1blok4e.inc" -->
-	<!--#config timefmt="%Y-%m-%d %H:%M" -->
-	<!--#echo var="LAST_MODIFIED" -->
-	by <a href="mailto:$adminemail">$adminemail</a>
-	</p> </div> </body> </html>
+	<!--#include virtual="../1block4e.inc" -->
+	<!--#config timefmt="%A %B %d, %Y %X:%Z" --> <!--#echo var="LAST_MODIFIED" --> by <a href="mailto:$adminemail">$adminemail</a>
+	</p></div></body></html>
 	EOF
 }
 
@@ -545,39 +541,40 @@ returns:	0
 DOC
 #-------------------------------------------------------------------------------
 makeindex.html() {
-   local content=$(for i in ${db[@]}; do echo "<tr><td>$i</td><td><a href=\"$i.html\">${fullname[$i]}</a></td></tr>"; done)
+   local content
+   content=$(for i in "${db[@]}"; do echo "<tr><td>$i</td><td><a href=\"$i.html\">${fullname[$i]}</a></td></tr>"; done)
    cat <<-EOF |./utf82html >index.html
-	<!--#include virtual="../1blok1e.inc" -->
-	<title>Nederlandstalige TeX Gebruikersgroep</title>
-	<!--#include virtual="../1blok2e.inc" -->
-	<h1>TeX user groups around the world</h1>
-	<table border="0" cellspacing="0" cellpadding="10">
-	<tr valign="top"><td width="67%">
+	<!--#include virtual="../1blok1.inc" --> <title>TeX User Groups around the world</title>
+	<!--#include virtual="../1blok2.inc" -->    <h1>TeX User Groups around the world</h1><p/>
+	<div class="lugcountries"><table> $content </table></div>
+	<p/>
 	This page presents electronic information about TeX User Groups around 
 	the world, with an automated mechanism for updating this information and 
 	a download facility with which the primary database can be extracted.
-	<p>
+	<p/>
 	The data for each user group is generated in a separate table. To access it,
 	simply click on the name of the country.
-	<p> 
+	<p/> 
 	A user group representative (the secretary, usually) can send a corrected version of his
 	group data by editing the data on-line and then hitting the Send
 	button. This will mail the changed data to the maintainer of this page.
-	<p><b>New</b> user groups can request an entry by sending an
+	<p/><b>New</b> user groups can request an entry by sending an
 	email to wybodekker@dekkerdocumenten.nl
+	<p/>
 	<ul>
-	<li>Please enter ASCII characters (decimal 32-126) only
-	<li>use TeX for accents
+	<li>Please enter ASCII characters (decimal 32-126) only</li>
+	<li>use TeX for accents</li>
 	<li>Enter phone numbers starting with +, then the country code
-	et cetera, no whitespace, hyphens or other punctuation.
+	et cetera, no whitespace, hyphens or other punctuation.</li>
 	</ul>
+	<p/>
 	Anybody can obtain user group information by downloading the data from
 	the green cell in a table. 
 	This will generate a key=value line for  each cell in the table, starting with
 	a key for that cell, followed by the contents of the cell.
-	<p>
+	<p/>
 	<table border="1" cellspacing="0" cellpadding="10">
-	<tr class="mainhead"><th colspan="3">
+	<tr><th colspan="3" class="lug">
 	How to obtain information about all lugs at once:
 	</th>
 	</tr>
@@ -601,12 +598,8 @@ makeindex.html() {
 	</td>
 	</tr>
 	</table>
-	</td>
-	<td><table>
-	$content
-	</table></td></tr></table>
-	<!--#include virtual="../1blok4e.inc" -->
-	<!--#config timefmt="%Y-%m-%d %H:%M" -->
+	<!--#include virtual="../1block4e.inc" -->
+	<!--#config timefmt="%A %B %d %Y %X:%Z" -->
 	<!--#echo var="LAST_MODIFIED" -->
 	by <a href="mailto:$adminemail">$adminemail</a>
 	</p></div></body></html>
@@ -623,57 +616,37 @@ returns:	0
 DOC
 #-------------------------------------------------------------------------------
 makelugs.html() {
-   local linkline=$(for l in ${db[@]}; do echo "<a href=\"#$l\">$l</a>"; done)
+   local linkline
+   linkline=$(for l in "${db[@]}"; do echo "<a href=\"#$l\">$l</a>"; done)
    local i l lug www
    {  cat <<-EOF
-	<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
-	<html>
-	<head>
-	  <script language="Javascript" type="text/javascript">
-	    <!--
-	      if (top.location != location) top.location.href = location.href;
-	    -->
-	  </script>
+	<?xml version="1.0" encoding="UTF-8"?>
+	<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+	   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd" >
+	<html xmlns="http://www.w3.org/1999/xhtml">
+	<head profile="http://www.w3.org/2005/10/profile">
 	  <title>All TeX User Groups</title>
 	  <style type="text/css">
 	    <!--
 	      body {
 	        margin-top: 8pt;
 	        margin-left: 8pt;
-	        color: #777;
-	        background: white;
-	        font-family: Cambria, sans-serif;
-	        font-size:110%;
+	        color: #777; background: white;
+	        font-family: Cambria,serif;
 	      }
 	      H1, H2, H3, H4 { color: navy; }
 	      a:link      { color: navy; }
 	      a:visited   { color: green; }
 	      a:active    { color: red; }
-	      td.label {
-	        text-align: right;
-	      }
-	      td.addr {
-	        text-align: right;
-	        vertical-align:top;
-	      }
+	      td.label {font-size: 80%; text-align: right}
+	      td.addr {font-size: 80%; text-align: right; vertical-align: top}
 	      .nounderline A {text-decoration:none; font-weight:bold}
-	      th.kop {
-	        background-color:#aaa;
-	        color:black;
-	        vertical-align:middle;
-	        text-align:left;
-	        font-size:150%;
-	        line-height:200%;
-	      }
-	      th.sub {
-	        color:navy;
-	        text-align:left;
-	        font-size:120%;
-	      }
+	      th.kop {background-color:#bbb; color:black; vertical-align:middle; text-align:left; font-size:150%; line-height:200%; }
 	    -->
 	  </style>
 	</head>
 	<body>
+	<div>
 	<h1>TeX user groups around the world</h1>
 	The TeX Users Group (contact info below) serves as the local user
 	group (LUG) of TeX users in North America and any other area or
@@ -682,93 +655,97 @@ makelugs.html() {
 	please contact the TUG board (board at tug.org) for assistance,
 	such as forwarding information about others who might be
 	interested, publicity, arranging joint memberships and so on.
-	<p>
+	<p/>
 	See also:
 	<ul>
 	<li>The TeX calendar (
 	      <a href="http://texcalendar.dante.de/month.php">month view</a>,
 	      <a href="http://texcalendar.dante.de/year.php">year view</a>
-	    ) for user group activities.
-	<li>The <a href="http://www.tug.org/calendar.html">TUG Calendar</a> for general TeX and other typographic activities.
-	<li>The list of <a href="http://www.tug.org/pubs.html">user group publications and journals</a>.
-	<li>This same information in <a href="lugs.pdf">PDF</a> and in <a href="lugs.tex">LaTeX</a>.
+	    ) for user group activities.</li>
+	<li>The <a href="http://www.tug.org/calendar.html">TUG Calendar</a> for general TeX and other typographic activities.</li>
+	<li>The list of <a href="http://www.tug.org/pubs.html">user group publications and journals</a>.</li>
+	<li>This same information in <a href="lugs.pdf">PDF</a> and in <a href="lugs.tex">LaTeX</a>.</li>
 	</ul>
-	<p>
+	<p/>
 	This information comes from the
 	<a href="http://www.ntg.nl/lug/index.html">Electronic LUG Database</a>:
-	you can correct or add information there.<br>The following links
-	bring you straight to the individual user group correction forms:<p>
+	you can correct or add information there.<br/>The following links
+	bring you straight to the individual user group correction forms:<p/>
 	<strong>
 	EOF
-      for i in ${db[@]}; do 
+      for i in "${db[@]}"; do 
          echo "    <a href=\"http://www.ntg.nl/lug/$i.html\">$i</a>"
       done
       cat <<-EOF
 	</strong>
-	<p>
+	<p/>
 	Below, a similar line of links just above
-	every LUG header can be used to wander between the LUG info records in this document.<hr>
+	every LUG header can be used to wander between the LUG info records in this document.
+	<p/><a href="http://validator.w3.org/check?uri=referer">
+	  <img src="http://www.w3.org/Icons/valid-xhtml10" alt="Valid XHTML 1.0 Strict"
+	       height="31" width="88" />
+	</a>
+	<hr/>
 	<table summary="lugs">
 	EOF
-      for lug in ${db[@]}; do 
-         setkeys $lug '<br>' '&amp;'
-         www=${keys[www]}
-         [[ -n $www ]] && www="<a href=\"http://$www\">$www</a>"
+      for lug in "${db[@]}"; do 
+         setkeys "$lug" '<br/>' '&amp;'
+         w=${keys[www]}
+         [[ -n $w ]] && w="<a href=\"http://$w\">$w</a>"
          cat <<-EOF
-		<tr><td colspan="2"><br>$linkline</td></tr>
-
-		<tr><th class="kop" colspan="2">&nbsp;<img src="./images/$lug.png"/>&nbsp;<a name="$lug">$lug - ${fullname[$lug]}</a></th></tr>
+		<tr><td colspan="2"><br/>$linkline</td></tr>
+		<tr><th class="kop" colspan="2">&nbsp;<img src="./images/$lug.png" alt="flag"/>&nbsp;<a name="$lug">$lug - ${fullname[$lug]}</a></th></tr>
 		<tr><td class="label">short name:     </td><td>${keys[short]}</td></tr>
 		<tr><td class="label">full name:      </td><td>${keys[full]}</td></tr>
 		<tr><td class="label">language:       </td><td>${keys[lang]}</td></tr>
 		<tr><td class="label">members:        </td><td>${keys[members]}</td></tr>
 		<tr><td class="label">email:          </td><td>${keys[email]}</td></tr>
-		<tr><td class="label">web site:       </td><td>$www</td></tr>
+		<tr><td class="label">web site:       </td><td>$w</td></tr>
 		<tr><td class="label">discussion list:</td><td>${keys[list]}</td></tr>
 		<tr><td class="label">subscribe at:   </td><td>${keys[subscr]}</td></tr>
-		<tr><td class="addr" >address:</td><td>${keys[addr]}</td></tr>
+		<tr valign="top"><td class="addr" >address:</td><td>${keys[addr]}</td></tr>
 		
-		<tr><th class="sub" colspan="2">Periodical</th></tr>
+		<tr valign="middle"><th align="left" colspan="2"><h3>Periodical</h3></th></tr>
 		<tr><td class="label">title:          </td><td>${keys[publ]}</td></tr>
 		<tr><td class="label">editor:         </td><td>${keys[editor]}</td></tr>
 		<tr><td class="label">editor email:   </td><td>${keys[eemail]}</td></tr>
 		
-		<tr><th class="sub" colspan="2">Banking</th></tr>
+		<tr valign="middle"><th align="left" colspan="2"><h3>Banking</h3></th></tr>
 		<tr><td class="label">name:           </td><td>${keys[bank]}</td></tr>
 		<tr><td class="label">account:        </td><td>${keys[bacc]}</td></tr>
 		<tr><td class="label">(swift) code:   </td><td>${keys[bcode]}</td></tr>
 		<tr><td class="label">routing no.:    </td><td>${keys[brout]}</td></tr>
-		<tr><td class="addr" >address:</td><td>${keys[baddr]}</td></tr>
+		<tr valign="top"><td class="addr" >address:</td><td>${keys[baddr]}</td></tr>
 		
-		<tr><th class="sub" colspan="2">${keys[ppos]:-President}</th></tr>
+		<tr valign="middle"><th align="left" colspan="2"><h3>${keys[ppos]:-President}</h3></th></tr>
 		<tr><td class="label">name:           </td><td>${keys[pname]}</td></tr>
-		<tr><td class="addr" >address:</td><td>${keys[paddr]}</td></tr>
+		<tr valign="top"><td class="addr" >address:</td><td>${keys[paddr]}</td></tr>
 		<tr><td class="label">email:          </td><td>${keys[pemail]}</td></tr>
 		<tr><td class="label">phone:          </td><td>${keys[pphone]}</td></tr>
 		<tr><td class="label">fax:            </td><td>${keys[pfax]}</td></tr>
 		
-		<tr><th class="sub" colspan="2">${keys[gpos]:-Secretary}</th></tr>
+		<tr valign="middle"><th align="left" colspan="2"><h3>${keys[gpos]:-Secretary}</h3></th></tr>
 		<tr><td class="label">name:           </td><td>${keys[gname]}</td></tr>
-		<tr><td class="addr" >address:</td><td>${keys[gaddr]}</td></tr>
+		<tr valign="top"><td class="addr" >address:</td><td>${keys[gaddr]}</td></tr>
 		<tr><td class="label">email:          </td><td>${keys[gemail]}</td></tr>
 		<tr><td class="label">phone:          </td><td>${keys[gphone]}</td></tr>
 		<tr><td class="label">fax:            </td><td>${keys[gfax]}</td></tr>
 		
-		<tr><th class="sub" colspan="2">${keys[fpos]:-Treasurer}</th></tr>
+		<tr valign="middle"><th align="left" colspan="2"><h3>${keys[fpos]:-Treasurer}</h3></th></tr>
 		<tr><td class="label">name:           </td><td>${keys[fname]}</td></tr>
-		<tr><td class="addr" >address:</td><td>${keys[faddr]}</td></tr>
+		<tr valign="top"><td class="addr" >address:</td><td>${keys[faddr]}</td></tr>
 		<tr><td class="label">email:          </td><td>${keys[femail]}</td></tr>
 		<tr><td class="label">phone:          </td><td>${keys[fphone]}</td></tr>
 		<tr><td class="label">fax:            </td><td>${keys[ffax]}</td></tr>
 	EOF
       done
-      echo "</table></body></html>" 
+      echo "</table></div></body></html>" 
    } |	sed '/^$/d;/<\/td><td><\/td><\/tr>$/d' |
 	tac | # reverse and go looking for <h3> headers with no content
 	while read -r l; do
 	   if [[ $l =~ :\ *\</td\> ]]; then		# content line?
 	      keep=true					# yes, keep <h3> header
-	   elif [[ $l =~ class=\"sub\" ]]; then		# sub header?
+	   elif [[ $l =~ \</h3\>\</th\>\</tr\> ]]; then	# <h3> header?
 	      $keep || continue				# keep it if keep was set true, skip otherwise
 	      keep=false				# not a content line, so set keep false
 	   else
@@ -779,6 +756,41 @@ makelugs.html() {
 	tac |
 	utf82html >lugs.html
 }
+
+
+<<'DOC' #------ function urlit --------------------------------------------
+= urlit
+parameters:	1: string
+description:	if argument is not empty, surround it with \url{...},
+globals  set:	-
+globals used:	-
+returns:	0
+DOC
+#-------------------------------------------------------------------------------
+urlit () {
+   if [[ -n $1 ]]; then
+      printf '\\url{%s}' "$1"
+   fi
+}
+
+<<'DOC' #------ function stackit --------------------------------------------
+= stackit
+parameters:	1: string
+description:	if argument is not empty, replace ;'s with \\ and
+		surround it with \Longunderstack[l]{...}\strut
+globals  set:	-
+globals used:	-
+returns:	0
+DOC
+#-------------------------------------------------------------------------------
+stackit () {
+   if [[ -z $1 ]]; then
+      echo 
+   else
+      printf '\\Longunderstack[l]{%s\\strut}' "${1//;/\\\\}"
+   fi
+}
+
 
 <<'DOC' #------ function makelugs.pdf ------------------------------------------
 = makelugs.pdf
@@ -795,6 +807,7 @@ makelugs.pdf() {
 	%!xelatex
 	\documentclass[10pt]{article}
 	\usepackage[a4paper,margin=25mm]{geometry}
+
 	\usepackage{textcomp}
 	\usepackage{fontspec}
 	\usepackage{url}
@@ -812,8 +825,8 @@ makelugs.pdf() {
 	\def\subhead#1{\\{\bfseries\upshape #1:}}
 	\begin{document}\fontspec{FreeSans}
 	EOF
-   for lug in ${db[@]}; do 
-      setkeys $lug '\\' '\&'
+   for lug in "${db[@]}"; do 
+      setkeys "$lug" '\\' '\&'
       cat <<-EOF
 	\begin{mylist}
 	\head{$lug}{${fullname[$lug]}}
@@ -821,42 +834,42 @@ makelugs.pdf() {
 	\item[full name]      ${keys[full]}
 	\item[language]       ${keys[lang]}
 	\item[members]        ${keys[members]}
-	\item[email]          ${keys[email]:+$(echo "\\url{${keys[email]}}")}
-	\item[web site]       ${keys[www]:+$(echo "\\url{${keys[www]}}")}
+	\item[email]          $(urlit "${keys[email]}")
+	\item[web site]       $(urlit "${keys[www]}")
 	\item[discussion list]${keys[list]}
 	\item[subscribe at]   ${keys[subscr]}
-	\item[address] ${keys[addr]:+$(echo "\\Longunderstack[l]{${keys[addr]//;/\\\\}\\strut}")}
+	\item[address] 	      $(stackit "${keys[addr]}")
 
 	\subhead{Periodical}
 	\item[title]          ${keys[publ]}
 	\item[editor]         ${keys[editor]}
-	\item[editor email]   ${keys[eemail]:+$(echo "\\url{${keys[eemail]}}")}
+	\item[editor email]   $(urlit "${keys[eemail]}")
 
 	\subhead{Banking}
 	\item[name]           ${keys[bank]}
 	\item[account]        ${keys[bacc]}
 	\item[(swift) code]   ${keys[bcode]}
 	\item[routing no.]    ${keys[brout]}
-	\item[address] ${keys[baddr]:+$(echo "\\Longunderstack[l]{${keys[baddr]//;/\\\\}\\strut}")}
+	\item[address] 	      $(stackit "${keys[baddr]}")
 
 	\subhead{${keys[ppos]:-President}}
 	\item[name]           ${keys[pname]}
-	\item[address] ${keys[paddr]:+$(echo "\\Longunderstack[l]{${keys[paddr]//;/\\\\}\\strut}")}
-	\item[email]          ${keys[pemail]:+$(echo "\\url{${keys[pemail]}}")}
+	\item[address] 	      $(stackit "${keys[paddr]}")
+	\item[email]          $(urlit "${keys[pemail]}")
 	\item[phone]          ${keys[pphone]}
 	\item[fax]            ${keys[pfax]}
 
 	\subhead{${keys[gpos]:-Secretary}}
 	\item[name]           ${keys[gname]}
-	\item[address] ${keys[gaddr]:+$(echo "\\Longunderstack[l]{${keys[gaddr]//;/\\\\}\\strut}")}
-	\item[email]          ${keys[gemail]:+$(echo "\\url{${keys[gemail]}}")}
+	\item[address] 	      $(stackit "${keys[gaddr]}")
+	\item[email]          ${keys[gemail]}
 	\item[phone]          ${keys[gphone]}
 	\item[fax]            ${keys[gfax]}
 
 	\subhead{${keys[fpos]:-Treasurer}}
 	\item[name]           ${keys[fname]}
-	\item[address] ${keys[faddr]:+$(echo "\\Longunderstack[l]{${keys[faddr]//;/\\\\}\\strut}")}
-	\item[email]          ${keys[femail]:+$(echo "\\url{${keys[femail]}}")}
+	\item[address] 	      $(stackit "${keys[faddr]}")
+	\item[email]          $(urlit "${keys[femail]}")
 	\item[phone]          ${keys[fphone]}
 	\item[fax]            ${keys[ffax]}
 
@@ -865,7 +878,7 @@ makelugs.pdf() {
       done
       echo '\end{document}'
    } |
-   sed '/^\\item\[.*\] *$/d;/^$/d' |
+   sed '/^\\item\[.*\]\s*$/d;/^$/d' |
    tac | # reverse and go looking for \subhead headers with no content
    while read -r l; do
       if [[ $l =~ ^\\item ]]; then	# content line?
@@ -879,9 +892,11 @@ makelugs.pdf() {
       echo "$l"
    done |
    tac >lugs.tex
-   mk --noprint --noview lugs.tex &&
-      mk -c lugs.tex ||
+   if mk --noprint --noview lugs.tex; then
+      mk -c lugs.tex 
+   else
       die "Problems compiling lugs.tex"
+   fi
 }
 
 <<'DOC' #------ function makelabels.pdf ----------------------------------------
@@ -904,8 +919,8 @@ makelabels.pdf() {
 	\LeftBorder=7mm\RightBorder=7mm
 	\begin{document}\fontspec{FreeSans}\begin{labels}
 	EOF
-     for lug in ${db[@]}; do 
-        setkeys $lug "\n" '\&'
+     for lug in "${db[@]}"; do 
+        setkeys "$lug" "\n" '\&'
         a=
         for i in addr gaddr paddr faddr; do 
            if [[ -n ${keys[$i]} ]]; then 
@@ -918,9 +933,11 @@ makelabels.pdf() {
      done
      echo '\end{labels}\end{document}' 
    } >labels.tex
-   mk --noprint --noview labels.tex &&
-      mk -c labels.tex ||
+   if mk --noprint --noview labels.tex; then
+      mk -c labels.tex
+   else
       die "Problems compiling labels.tex"
+   fi
 }
 
 <<'DOC' #----------- fullname -----------------------------
@@ -1054,11 +1071,14 @@ declare -A keys inp
 
 <<'DOC' #------------- db ---------------------------------
 = db (string)
-Contains the space-separated country codes for which data
+Contains the country codes for which data
 are available in the |lugs/| directory.
 DOC
 #----------------------------------------------------------
-db=$(test -d lugs && cd lugs && ls | tr "\n" " ")
+db=($(test -d lugs && cd lugs && find . -name '[a-z]*'|
+   sort |
+   tr "./\n" "   ")
+)
 
 <<'DOC' #------------- admin ------------------------------
 = admin (string)
@@ -1076,16 +1096,16 @@ DOC
 adminemail=wybo@dekkerdocumenten.nl
 
 # =============== Program starts here =============
-source=$(readlink $0 || echo ./lug)
-cd ${source%/lug}
+source=$(readlink "$0" || echo ./lug)
+cd "${source%/lug}" || die "could not cd to ${source%/lug}"
 test -d lugs -a -e lug || 
   die "The lug script is part of a directory containing all LUG data;\n" \
       "    You must run (an exact copy of) it in that directory,\n" \
       "    or you must make a link to the lug script in your PATH"
-diff ./lug $0 >/dev/null || die "You are running a copy of the lug script that differs from its source"
+diff ./lug "$0" >/dev/null || die "You are running a copy of the lug script that differs from its source"
 
 if ! options=$(getopt \
-   -n $myname \
+   -n "$myname" \
    -o hHVIcfe:s:: \
    -l help,Help,version,clean,full,extras:,sync:: \
    -- "$@"
@@ -1102,16 +1122,15 @@ while [ $# -gt 0 ]; do
    (-f|--full)    Clean
 		  makeutf82html.c
 		  makeMakefile
-		  make --quiet
-		  clean
+		  make --quiet && clean
 		  exit;;
    (-e|--extras)  eval "make$2"
 		  exit;;
    (-s|--sync)    i=${2:-lug}
-		  n=$(ls -R|wc -l)
-		  test $n -lt 70 && die "Only $n files here, can't sync"
-		  echo syncing with www.ntg.nl/$i
-		  rsync -ia --delete --exclude='.hg*' ./ $admin@www.ntg.nl:html/$i/
+		  n=$(find . -name .hg -prune -o -type f|wc -l)
+		  [[ $n -lt 90 ]] && die "Only $n files here, can not sync"
+		  echo "syncing with www.ntg.nl/$i"
+		  rsync -ia --delete --exclude='.hg*' ./ "$admin@ntg.nl:htdocs/$i/"
 		  exit;;
    (--)           shift;  break;;
    (*)			  break;;
@@ -1120,14 +1139,14 @@ done
 
 if [ -n "$1" ]; then 
    for i in "$@"; do
-      makexx.html $i
+      makexx.html "$i"
    done
    exit 
 fi
 
 in=false
 echo waiting for input...
-while IFS='' read line; do
+while IFS='' read -r line; do
    [[ -z $line ]] && continue 		# skip empty lines
    if [[ $line =~ ^code= ]]; then	# we get here only with manual input 
       in=true				# of a few lines; those must start with code=
@@ -1137,7 +1156,7 @@ while IFS='' read line; do
    $in || continue 			# look only after "password=kjwb"
    [[ $line =~ =$ ]] && continue
    if [[ $line =~ = ]]; then
-      IFS='=' read k v <<<$line
+      IFS='=' read -r k v <<<"$line"
       inp[$k]="$v"
    else 
       inp[$k]+=";$line"
@@ -1145,10 +1164,10 @@ while IFS='' read line; do
 done
 code=${inp[code]}
 [[ -n $code ]] || die "No code was specified"
-[[ $(echo ${db[@]}) =~ $code ]] || die "Unrecognized code: $code"
+[[ "${db[@]}" =~ $code ]] || die "Unrecognized code: $code"
 
-setkeys $code ';' '&' # make copy of old data in keys
-for i in ${!inp[@]}; do keys[$i]=${inp[$i]}; done # overwrite with new data
+setkeys "$code" ';' '&' # make copy of old data in keys
+for i in "${!inp[@]}"; do keys[$i]=${inp[$i]}; done # overwrite with new data
 
 cat <<-EOF >new
 	# General:
@@ -1199,12 +1218,16 @@ cat <<-EOF >new
 	fphone	${keys[fphone]}
 	ffax	${keys[ffax]}
 	EOF
-diff -y --left-column --report-identical-files lugs/$code new && die "No changes"
+meld "lugs/$code" new
+# diff -y --left-column --report-identical-files "lugs/$code" new && die "No changes"
 while true; do
-   echo -n "Save [Yn]? "
-   read r 
+   read -r -p "Save [Yn]? " r
    case $r in 
-   ([yY]|'')	mv -f new lugs/$code && Warn Saved || die "Could not save"
+   ([yY]|'')	if mv -f new "lugs/$code"; then
+                   Warn Saved
+                else
+                   die "Could not save"
+                fi
 		exit
 		;;
    (n|N) 	die "Not saved, result left in file new"

@@ -15,12 +15,11 @@ ADMINS = %w{
 RESPONSE = <<EOF
 Content-type: text/html
 
-<%= open(CALLERDIR+"../1blok1e.inc") { |f| f.read } %>
-<%= open(CALLERDIR+"../1blok2e.inc") { |f| f.read } %>
-<h1>TeX user groups around the world</h1>
+<%= open(CALLERDIR+"../1blok1e.inc") { |f| f.read } %><title>TeX User Groups around the World</title>
+<%= open(CALLERDIR+"../1blok2e.inc") { |f| f.read } %>   <h1>TeX User Groups around the World</h1><p/>
 <% if errmess.empty? %>
     <h2>Thank you for your support of the LUG database</h2>
-    Your corrections will be sent to <%= ADMINS[0] %> for handling.
+    Your corrections will be sent to <a href="mailto:<%= ADMINS[0] %>"><%= ADMINS[0] %></a> for handling.
 <% else %>
     <h3>Sorry, you did not correctly enter the required fields:</h3><br>
     <font color="red">
@@ -31,8 +30,7 @@ Content-type: text/html
     </form>
 <% end %>
 <hr noshade>
-</td></tr></table></td></tr></table>
-<%= open(CALLERDIR+"../1blok4e.inc") { |f| f.read } %> <%= DateTime.now %>
+<%= open(CALLERDIR+"../1block4e.inc") { |f| f.read } %> <%= DateTime.now %>
 </p></div></body></html>
 EOF
 
