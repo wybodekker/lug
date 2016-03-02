@@ -4,16 +4,16 @@ short	GuIT
 full	Gruppo Utilizzatori Italiani di TeX
 lang	it
 members	111
-email	guit@sssup.it
-www	www.guit.sssup.it
+email	guit@guitex.org
+www	www.guitex.org
 list	
 subscr	
-addr	c/o Ufficio Statistica;Sant'Anna School of Advanced Studies;Piazza Martiri della Libertà, 33;56127 Pisa;Italy
+addr	c/o Università degli Studi di Napoli Federico II;Dipartimento di Ingegneria Industriale;Via Claudio 21;80125 Napoli
 
 # Periodical:
-publ	Ars TeXnica
-editor	Gianluca Pignalberi
-eemail	arstexnica@sssup.it
+publ	ArsTeXnica
+editor	Claudio Beccari
+eemail	arstexnica@guitex.org
 
 # Banking:
 bank	Banco Posta
@@ -24,24 +24,24 @@ baddr
 
 # Policy matters:
 ppos	President
-pname	Massimiliano Dominici
+pname	Agostino De Marco
 paddr	
-pemail	mlgdominici@interfree.it
+pemail	guit@guitex.org
 pphone	+39 050 44538
 pfax	
 
 # General matters:
 gpos	Vice-president
-gname	Lapo Filippo Mori
+gname	Ivan Valbusa
 gaddr	
-gemail	lapo.mori@gmail.com
+gemail	guit@guitex.org
 gphone	
 gfax	
 
 # Finance matters:
-fpos	
-fname	Maurizio Himmelmann
+fpos	Treasurer
+fname	Giuseppe Isernia
 faddr	
-femail	guit@sssup.it
+femail	guit@guitex.org
 fphone	
 ffax	
