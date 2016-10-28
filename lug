@@ -1,7 +1,7 @@
 #!/bin/bash
 
-version=2.03
-myname=$(basename "$0")
+         Version=2.03
+Myname="${0##*/}"
 
 <<'DOC'
 = lug - create and edit TeX Local User Group web pages
@@ -35,15 +35,15 @@ Apply corrections sent by email:
     ^D
 
 = Options
--h,--help	Print this help and exit
--H,--Help	Print full documentation via less and exit
--V,--version	Print version and exit
--f,--full	Re-create all files
--e,--extras=STR	Re-create STR, where STR can be one of:
+-c|--clean	remove all files that can be re-created
+-e|--extras	re-create STR, where STR can be one of:
 		labels.pdf lugs.pdf lugs.html index.html links.inc
--s,--sync[=STR]	Synchronize the lug page at |www.ntg.nl/STR| with the current directory
-		The default for |STR| is |lug| 
--c,--clean	Remove all files that can be re-created
+-f|--full	re-create all files
+-H|--Help	print full documentation via less and exit
+-h|--help	print short help and exit
+-s|--sync	synchronize the lug page at |www.ntg.nl/STR| with the current directory;
+		the default for |STR| is |lug| 
+-V|--version	print version and exit
 
 = Description
 lug can be used to to (re-)create the web pages of the LUG database.
@@ -109,23 +109,6 @@ Regenerate everything:
 = Copyright
 Released under the [GNU General Public License](www.gnu.org/copyleft/gpl.html)
 DOC
-     _m() { printf "$myname: [3%s;1m%s[0m\n" "$1" "$2";1>&2; }
-    die() { _m 1 "$1" 1>&2; exit 1; }
-   Warn() { _m 5 "$1" 1>&2; }
-   help() { sed -n '/^= Syno/,/^= Desc/p' "$0"|
-            sed '1s/.*/Usage:/;/^= /d'
-            exit
-          }
-helpall() { sed -n -e '/^<<.DOC.$/,/^DOC$/p' "$0"|
-            sed -n -e '1d;$d;p'|
-            less
-            exit
-          }
-version() { echo "$version"; exit; }
-install() { which instscript>&/dev/null &&
-            instscript --markdown "$myname"
-            exit
-          }
 
 <<'DOC' #------ function setkeys ----------------------------------------------- 
 = setkeys
@@ -355,7 +338,7 @@ makexx.html() {
    setkeys "$1" "\n" '&amp;'
    local www
    [[ -n ${keys[www]} ]] && www='<a class="lug" href="http://'${keys[www]}'">(Here is this lug'"'"'s website)</a>'
-   cat <<-EOF |./utf82html >$1.html
+   cat <<-EOF |./utf82html >"$1".html
 	<!--#include virtual="../1blok1.inc" --> <title>TeX User Groups around the world</title>
 	<!--#include virtual="../1blok2.inc" -->    <h1>TeX User Groups around the world</h1><p/>
 	<h2>${keys[full]}</h2>
@@ -620,7 +603,7 @@ makelugs.html() {
    linkline=$(for l in "${db[@]}"; do echo "<a href=\"#$l\">$l</a>"; done)
    local i l lug www
    {  cat <<-EOF
-	<?xml version="1.0" encoding="UTF-8"?>
+	<?xml Version="1.0" encoding="UTF-8"?>
 	<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
 	   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd" >
 	<html xmlns="http://www.w3.org/1999/xhtml">
@@ -1093,9 +1076,17 @@ Contains the email address that should receive corrections
 from the web site.
 DOC
 #----------------------------------------------------------
-adminemail=wybo@dekkerdocumenten.nl
 
 # =============== Program starts here =============
+
+test "$(type -t helpsrt)" = function || source wdbashfunctions 2>/dev/null || {
+   echo -e "${0##*/} needs wdbashfunctions\n" \
+        "get those with: wget http://www.dekkerdocumenten.nl/unix/wdbashfunctions,\n" \
+        "and put the script in your PATH or source it in your ~/.bashrc"
+   exit 1
+}
+
+adminemail=wybo@dekkerdocumenten.nl
 source=$(readlink "$0" || echo ./lug)
 cd "${source%/lug}" || die "could not cd to ${source%/lug}"
 test -d lugs -a -e lug || 
@@ -1105,7 +1096,7 @@ test -d lugs -a -e lug ||
 diff ./lug "$0" >/dev/null || die "You are running a copy of the lug script that differs from its source"
 
 if ! options=$(getopt \
-   -n "$myname" \
+   -n "$Myname" \
    -o hHVIcfe:s:: \
    -l help,Help,version,clean,full,extras:,sync:: \
    -- "$@"
@@ -1113,27 +1104,45 @@ if ! options=$(getopt \
 eval set -- "$options"
 while [ $# -gt 0 ]; do
    case $1 in
-   (-h|--help)    help;;
-   (-H|--Help)    helpall;;
-   (-V|--version) version;;
-   (-I)           install;;
-   (-c|--clean)	  Clean
-		  exit;;
-   (-f|--full)    Clean
-		  makeutf82html.c
-		  makeMakefile
-		  make --quiet && clean
-		  exit;;
-   (-e|--extras)  eval "make$2"
-		  exit;;
-   (-s|--sync)    i=${2:-lug}
+   (-c|--clean)	  # remove all files that can be re-created
+		  Clean
+		  exit
+		  ;;
+   (-e|--extras)  # re-create STR, where STR can be one of:
+		  # labels.pdf lugs.pdf lugs.html index.html links.inc
+		  eval "make$2"
+		  exit
+		  ;;
+   (-f|--full)    # re-create all files
+		  Clean
+		  makeutf82html.c; makeMakefile; make --quiet && clean; exit
+		  ;;
+   (-H|--Help)    # print full documentation via less and exit
+		  helpall
+		  ;;
+   (-h|--help)    # print short help and exit
+		  helpsrt
+		  ;;
+   (-s|--sync)    # synchronize the lug page at |www.ntg.nl/STR| with the current directory;
+		  # the default for |STR| is |lug| 
+		  i=${2:-lug}
 		  n=$(find . -name .hg -prune -o -type f|wc -l)
 		  [[ $n -lt 90 ]] && die "Only $n files here, can not sync"
 		  echo "syncing with www.ntg.nl/$i"
 		  rsync -ia --delete --exclude='.hg*' ./ "$admin@ntg.nl:htdocs/$i/"
-		  exit;;
-   (--)           shift;  break;;
-   (*)			  break;;
+		  exit
+		  ;;
+   (-V|--version) # print version and exit
+		  echo $Version
+		  exit
+		  ;;
+   (-I)           instscr
+		  ;;
+   (--)           shift
+		  break
+		  ;;
+   (*)		  break
+		  ;;
    esac
 done
 
@@ -1147,6 +1156,7 @@ fi
 in=false
 echo waiting for input...
 while IFS='' read -r line; do
+   line=$(sed -e 's/^\s\+//;s/\s\+$//' <<<"$line") # trim
    [[ -z $line ]] && continue 		# skip empty lines
    if [[ $line =~ ^code= ]]; then	# we get here only with manual input 
       in=true				# of a few lines; those must start with code=
@@ -1154,7 +1164,6 @@ while IFS='' read -r line; do
    fi
    [[ $line == 'password=kjwb' ]] && { in=true; continue; }
    $in || continue 			# look only after "password=kjwb"
-   [[ $line =~ =$ ]] && continue
    if [[ $line =~ = ]]; then
       IFS='=' read -r k v <<<"$line"
       inp[$k]="$v"
@@ -1167,70 +1176,77 @@ code=${inp[code]}
 [[ "${db[@]}" =~ $code ]] || die "Unrecognized code: $code"
 
 setkeys "$code" ';' '&' # make copy of old data in keys
-for i in "${!inp[@]}"; do keys[$i]=${inp[$i]}; done # overwrite with new data
 
-cat <<-EOF >new
-	# General:
-	code	${keys[code]}
-	short	${keys[short]}
-	full	${keys[full]}
-	lang	${keys[lang]}
-	members	${keys[members]}
-	email	${keys[email]}
-	www	${keys[www]}
-	list	${keys[list]}
-	subscr	${keys[subscr]}
-	addr	${keys[addr]}
+changed=false
+for i in "${!keys[@]}"; do 
+   old=${keys[$i]}
+   new=${inp[$i]}
+   if [[ $old != "$new" ]]; then
+      $changed || echo "The following changes were found:"
+      printf "%-7s: '%s'\n%9s'%s'\n" "$i" "$old" ">" "$new"
+      changed=true
+   fi
+done
+$changed || die "no changes"
 
-	# Periodical:
-	publ	${keys[publ]}
-	editor	${keys[editor]}
-	eemail	${keys[eemail]}
-
-	# Banking:
-	bank	${keys[bank]}
-	bacc	${keys[bacc]}
-	bcode	${keys[bcode]}
-	brout	${keys[brout]}
-	baddr	${keys[baddr]}
-
-	# Policy matters:
-	ppos	${keys[ppos]}
-	pname	${keys[pname]}
-	paddr	${keys[paddr]}
-	pemail	${keys[pemail]}
-	pphone	${keys[pphone]}
-	pfax	${keys[pfax]}
-
-	# General matters:
-	gpos	${keys[gpos]}
-	gname	${keys[gname]}
-	gaddr	${keys[gaddr]}
-	gemail	${keys[gemail]}
-	gphone	${keys[gphone]}
-	gfax	${keys[gfax]}
-
-	# Finance matters:
-	fpos	${keys[fpos]}
-	fname	${keys[fname]}
-	faddr	${keys[faddr]}
-	femail	${keys[femail]}
-	fphone	${keys[fphone]}
-	ffax	${keys[ffax]}
-	EOF
-meld "lugs/$code" new
-# diff -y --left-column --report-identical-files "lugs/$code" new && die "No changes"
 while true; do
    read -r -p "Save [Yn]? " r
    case $r in 
-   ([yY]|'')	if mv -f new "lugs/$code"; then
-                   Warn Saved
-                else
-                   die "Could not save"
-                fi
-		exit
-		;;
-   (n|N) 	die "Not saved, result left in file new"
-		;;
+   ([yY]|'')	
+      cat <<-EOF >"lugs/$code"
+	# General:
+	code	${inp[code]}
+	short	${inp[short]}
+	full	${inp[full]}
+	lang	${inp[lang]}
+	members	${inp[members]}
+	email	${inp[email]}
+	www	${inp[www]}
+	list	${inp[list]}
+	subscr	${inp[subscr]}
+	addr	${inp[addr]}
+
+	# Periodical:
+	publ	${inp[publ]}
+	editor	${inp[editor]}
+	eemail	${inp[eemail]}
+
+	# Banking:
+	bank	${inp[bank]}
+	bacc	${inp[bacc]}
+	bcode	${inp[bcode]}
+	brout	${inp[brout]}
+	baddr	${inp[baddr]}
+
+	# Policy matters:
+	ppos	${inp[ppos]}
+	pname	${inp[pname]}
+	paddr	${inp[paddr]}
+	pemail	${inp[pemail]}
+	pphone	${inp[pphone]}
+	pfax	${inp[pfax]}
+
+	# General matters:
+	gpos	${inp[gpos]}
+	gname	${inp[gname]}
+	gaddr	${inp[gaddr]}
+	gemail	${inp[gemail]}
+	gphone	${inp[gphone]}
+	gfax	${inp[gfax]}
+
+	# Finance matters:
+	fpos	${inp[fpos]}
+	fname	${inp[fname]}
+	faddr	${inp[faddr]}
+	femail	${inp[femail]}
+	fphone	${inp[fphone]}
+	ffax	${inp[ffax]}
+	EOF
+      Warn Saved
+      exit
+      ;;
+   (n|N) 
+      die "Not saved, result left in file new"
+      ;;
    esac 
 done
