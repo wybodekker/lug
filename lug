@@ -1,6 +1,6 @@
 #!/bin/bash
 
-Version=3.00
+Version=3.01
  Myname="${0##*/}"
 
 :<<'DOC'
@@ -210,13 +210,19 @@ handle_options() {
 		     exit
 		     ;;
 
-      (-I)	     gendoc ./lug
+      (-I)	     gendoc ./lug # stores manuals in ../{man/man1,pdf,html}
+		     # for me, PREFIX=/usr/local
+		     # make copies in $PREFIX/{man/man1,pdf,html}:
 		     mkdir -p $PREFIX/man/man1 ||
 			die "-I option is for developer only"
 		     cp ../man/man1/lug.1 $PREFIX/man/man1/lug.1
 		     cp ../pdf/lug.pdf $PREFIX/pdf/lug.pdf
 		     cp ../html/lug.html $PREFIX/html/lug.html
-		     zip -j lug-$Version.zip lug README.md ../{man/man1,pdf,html}/lug.*
+		     cd .. && {
+			cp man/man1/lug.1 pdf/lug.pdf html/lug.html lug
+		        zip lug/lug-$Version.zip lug/{lug,README.md,lug.{1,pdf,html}}
+			rm lug/lug.{1,pdf,html}
+		     }
 		     exit
 		     ;;
 
