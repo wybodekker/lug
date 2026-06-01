@@ -11,7 +11,7 @@ manage TeX Local User Group web pages
 |    type:|bash|
 |  author:|Wybo Dekker|
 |   email:|[wybodekker@me.com](mailto:wybodekker@me.com)|
-| version:|3.02|
+| version:|3.03|
 | license:|GNU General Public License|
 |   intro:|lug can be used to to (re-)create the web pages of|
 |         |the LUG database. This script must be executed in its|
