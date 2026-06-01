@@ -1,23 +1,27 @@
 #!/bin/bash
 
-Version=3.02
+Version=3.03
  Myname="${0##*/}"
 
-:<<'DOC'
+doc=$(cat \
+<<'DOC'
 = lug - manage TeX Local User Group web pages
 
 = Synopsis
 lug [options] [lug-code]
 
-== Options
+= Options
 -h,--help	print short help and exit
 -H,--Help	print full documentation via less and exit
 -V,--version	print version and exit
 -c,--clean	remove all files that can be re-created
 -f,--full	re-create all files
--s,--sync[=STR]	synchronize the lug page at |www.ntg.nl/STR|
-		with the current directory;
-		the default for |STR| is |lug|
+-e,--extras=X	re-create X, where X can be one of:
+		labels.pdf lugs.pdf lugs.html index.html inlinks.inc links.inc
+		(not needed by users, Makefile uses it)
+-s,--sync=X	with optional argument (X)
+		synchronize the lug page at |www.ntg.nl/X| with the
+		current directory; the default for |X| is |lug|
 
 = Description
 lug can be used to to (re-)create the web pages of the LUG database. This
@@ -104,17 +108,15 @@ Regenerate everything:
 = Copyright
 Released under the [GNU General Public License](www.gnu.org/copyleft/gpl.html)
 DOC
+)
 
-Red='' Mag='' Nor='' nv="$Myname-${Version/./\\.} (press h for help, q to quit)"
-[ -t 1 ] && command -v tput >/dev/null && (( $(tput colors) >= 8 )) && { 
-  Red=$(tput bold && tput setaf 1) 
-  Mag=$(tput bold && tput setaf 5) 
-  Nor=$(tput sgr0)
-} 
-    die() { local i; for i; do echo -e "$Myname: $Red$i$Nor"; done >&2; exit 1; } 
-   Warn() { local i; for i; do echo -e "$Myname: $Mag$i$Nor"; done >&2; } 
-helpsrt() { sed -n '/^= Synopsis/,/^= /p' "$0"|sed '1d;$d'; exit 0; } 
-helpall() { sed -n "/^:<<'DOC'$/,/^DOC/p" "$0"|sed '1d;$d'| less -P"$nv"; exit 0; }
+# --- colors, help from embedded doc, die and warn ---
+[ -t 1 ] && { Red=$'\e[1;31m' Mag=$'\e[1;35m' Nor=$'\e[0m'; } || Red='' Mag='' Nor=''
+nv="-$Myname-${Version/./\\.} (press h for help, q to quit)"
+helpsrt() { sed -n '/^= Synopsis/,/^= Desc/{//d;p}' <<<"$doc"; exit; }
+helpall() { less -P"$nv" <<<"$doc"; exit; }
+    die() { printf "%s$Nor\n" "${@/#/$Myname: $Red}" >&2; exit 1; }
+   Warn() { printf "%s$Nor\n" "${@/#/$Myname: $Mag}" >&2; }
 
 excheck() { # for each arg if it is an executable
    local ok=true i
@@ -157,21 +159,17 @@ handle_options() { # Handle the options; needs "$@" as argument
       (-h|--help)    # print short help and exit
 		     helpsrt
 		     ;;
-
       (-H|--Help)    # print full documentation via less and exit
 		     helpall
 		     ;;
-
       (-V|--version) # print version and exit
 		     echo $Version
 		     exit
 		     ;;
-
       (-c|--clean)   # remove all files that can be re-created
 		     Clean
 		     exit
 		     ;;
-
       (-f|--full)    # re-create all files
 		     rm -f --	{??,index}.html \
 				{labels,lugs}.{html,pdf,tex} \
@@ -182,35 +180,30 @@ handle_options() { # Handle the options; needs "$@" as argument
 		     clean
 		     exit
 		     ;;
-
-      (-e|--extras)  # re-create ARG, where ARG can be one of:
+      (-e|--extras)  # re-create X, where X can be one of:
 		     # labels.pdf lugs.pdf lugs.html index.html inlinks.inc links.inc
 		     # (not needed by users, Makefile uses it)
 		     eval "make$2"
 		     exit
 		     ;;
-
-      (-s|--sync)    # with optional argument (ARG)
-		     # synchronize the lug page at |www.ntg.nl/ARG| with the
-		     # current directory; the default for |ARG| is |lug|
-		     # Catch the error of using -s lugtest instead of -slugtest:
+      (-s|--sync)    # with optional argument (X)
+		     # synchronize the lug page at |www.ntg.nl/X| with the
+		     # current directory; the default for |X| is |lug|
 		     [[ -n $4 ]] &&
+			# Catch the error of using -s lugtest instead of -slugtest:
 			die "I don't expect argument $4; did you mean -s$4?"
 		     syncwww "$2"
 		     exit
 		     ;;
-
-      (-I)	     instscript -z $0 ||
+      (-I)	     instscript -z "$0" ||
 			die 'the -I option is for developers only'
 		     # for instscript, gendoc, scriptinfo, see 
 		     # [github](github.com/wybodekker)
 		     exit
 		     ;;
-
       (--)	   shift
 		     break
 		     ;;
-
       (*)	    die "option $1 not recognized"
 		     ;;
       esac
